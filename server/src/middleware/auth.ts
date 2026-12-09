@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import { prisma } from "../prisma";
-import { COOKIE_NAME, hashSessionToken } from "../utils/auth";
+import { COOKIE_NAME, getClearSessionCookieOptions, hashSessionToken } from "../utils/auth";
 
 export interface AuthenticatedUser {
   id: number;
@@ -64,10 +64,18 @@ export async function requireAuth(req: Request, res: Response, next: NextFunctio
       return;
     }
 
-    if (session.expiresAt <= new Date() || !user || !user.isActive) {
-      if (session && session.expiresAt <= new Date()) {
-        await prisma.session.deleteMany({ where: { id: session.id } });
-      }
+    if (session.expiresAt <= new Date()) {
+      await prisma.session.deleteMany({ where: { id: session.id } });
+      res.clearCookie(COOKIE_NAME, getClearSessionCookieOptions());
+      res.status(401).json({
+        error: "Invalid or expired authentication session",
+        code: "INVALID_AUTH",
+      });
+      return;
+    }
+
+    if (!user || !user.isActive) {
+      res.clearCookie(COOKIE_NAME, getClearSessionCookieOptions());
       res.status(401).json({
         error: "User is inactive or not found",
         code: "AUTH_REQUIRED",

@@ -11,8 +11,9 @@
 | TEST-UNIT-02 | Role-Based Authorization Guard Logic                 | `tests/server/unit.test.ts`                                                | PASSED             |
 | TEST-UNIT-03 | Lifecycle State Transition Matrix Validation         | `tests/server/unit.test.ts`                                                | PASSED             |
 | TEST-UNIT-04 | Non-Self-Approval & Mandatory Reason Rules           | `tests/server/unit.test.ts`                                                | PASSED             |
-| TEST-UNIT-05 | Input Validation & Boundary Checks                   | Not yet implemented                                                        | PLANNED (Sprint 2) |
-| TEST-UNIT-06 | Financial Aggregation & Status Metrics Math          | Not yet implemented                                                        | PLANNED (Sprint 2) |
+| TEST-UNIT-05 | Input Validation & Boundary Checks                   | `tests/server/unit.test.ts`                                                | PASSED             |
+| TEST-UNIT-06 | Financial Aggregation & Status Metrics Math          | `tests/server/unit.test.ts`                                                | PASSED             |
+| TEST-UNIT-07 | Cookie Security Attributes, Error Sanitization & DB-Grouped Report Math | `tests/server/unit.test.ts`                             | PASSED             |
 | TEST-INT-01  | User Authentication & Cookie Lifecycle               | `tests/server/integration.test.ts`                                         | PASSED             |
 | TEST-INT-02  | Authentication Guards & Unauthenticated Rejection    | `tests/server/integration.test.ts`                                         | PASSED             |
 | TEST-INT-03  | Purchase Request Creation & Reviewer Assignment      | `tests/server/integration.test.ts`                                         | PASSED             |
@@ -21,8 +22,10 @@
 | TEST-INT-06  | Review Decision Execution                            | `tests/server/integration.test.ts`                                         | PASSED             |
 | TEST-INT-07  | Request Modification, Withdrawal & Resubmission      | `tests/server/integration.test.ts`                                         | PASSED             |
 | TEST-INT-08  | Complete Audit History Persistence                   | `tests/server/integration.test.ts`                                         | PASSED             |
-| TEST-INT-09  | Request Filtering by Status and Date Range           | Not yet implemented                                                        | PLANNED (Sprint 2) |
-| TEST-INT-10  | Reporting Summary Aggregation Endpoint               | Not yet implemented                                                        | PLANNED (Sprint 2) |
+| TEST-INT-09  | Request Filtering by Status and Date Range           | `tests/server/integration.test.ts`                                         | PASSED             |
+| TEST-INT-10  | Reporting Summary Aggregation Endpoint               | `tests/server/integration.test.ts`                                         | PASSED             |
+| TEST-INT-11  | Security Hardening (Cookies, Headers, Rate Limit 429, Error Disclosure & Boundaries) | `tests/server/integration.test.ts`        | PASSED             |
+| TEST-INT-12  | Database Composite Index Plans & Sub-3-Second API Benchmark | `tests/server/integration.test.ts`                                  | PASSED             |
 | TEST-COMP-01 | Login Form Rendering and Submission Handling         | `tests/client/components.test.tsx`                                         | PASSED             |
 | TEST-COMP-02 | Purchase Request Form & Character Counters           | `tests/client/components.test.tsx`                                         | PASSED             |
 | TEST-COMP-03 | Review Decision Modal & Mandatory Reason Enforcement | `tests/client/components.test.tsx`                                         | PASSED             |

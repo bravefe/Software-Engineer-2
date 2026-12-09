@@ -1,7 +1,20 @@
 import { describe, expect, it, vi } from "vitest";
 import { requireRole } from "../../server/src/middleware/auth";
-import { hashPassword, verifyPassword } from "../../server/src/utils/auth";
-import { aggregateReportMetrics } from "../../server/src/utils/reports";
+import {
+  containsSensitiveErrorDetails,
+  globalErrorHandler,
+} from "../../server/src/middleware/errorHandler";
+import {
+  getClearSessionCookieOptions,
+  getSessionCookieOptions,
+  hashPassword,
+  SESSION_DURATION_MS,
+  verifyPassword,
+} from "../../server/src/utils/auth";
+import {
+  aggregateGroupedReportMetrics,
+  aggregateReportMetrics,
+} from "../../server/src/utils/reports";
 import {
   parsePositiveAmount,
   validateRequestText,
@@ -346,6 +359,90 @@ describe("Unit tests", () => {
         },
         totalAmount: "0.00",
       });
+    });
+  });
+
+  describe("TEST-UNIT-07: security cookie attributes, error sanitization, and DB-grouped report math", () => {
+    it("enforces Secure cookie flag in production and HttpOnly + SameSite=Lax across environments", () => {
+      const prodCookie = getSessionCookieOptions("production");
+      expect(prodCookie).toEqual({
+        httpOnly: true,
+        sameSite: "lax",
+        secure: true,
+        maxAge: SESSION_DURATION_MS,
+        path: "/",
+      });
+
+      const devCookie = getSessionCookieOptions("development");
+      expect(devCookie).toEqual({
+        httpOnly: true,
+        sameSite: "lax",
+        secure: false,
+        maxAge: SESSION_DURATION_MS,
+        path: "/",
+      });
+
+      expect(getClearSessionCookieOptions("production")).toEqual({
+        httpOnly: true,
+        sameSite: "lax",
+        secure: true,
+        path: "/",
+      });
+      expect(getClearSessionCookieOptions("test")).toEqual({
+        httpOnly: true,
+        sameSite: "lax",
+        secure: false,
+        path: "/",
+      });
+    });
+
+    it("detects and blocks SQL details, stack traces, and internal paths in globalErrorHandler", () => {
+      expect(containsSensitiveErrorDetails('SELECT "passwordHash" FROM "User"')).toBe(true);
+      expect(containsSensitiveErrorDetails("C:\\KMUTT\\3.1\\Software Engineer 2\\server\\src\\app.ts")).toBe(true);
+      expect(containsSensitiveErrorDetails("/app/server/dist/routes/auth.js")).toBe(true);
+      expect(containsSensitiveErrorDetails("Error: boom\n    at Object.<anonymous> (index.ts:10:5)")).toBe(true);
+      expect(containsSensitiveErrorDetails("Invalid request payload")).toBe(false);
+
+      const prevEnv = process.env.NODE_ENV;
+      process.env.NODE_ENV = "production";
+      try {
+        const statusFn = vi.fn().mockReturnThis();
+        const jsonFn = vi.fn();
+        const res = { headersSent: false, status: statusFn, json: jsonFn } as any;
+        const next = vi.fn();
+
+        const prismaError = new Error(
+          'Invalid `prisma.user.findUnique()` invocation in C:\\server\\src\\routes\\auth.ts:27 — SELECT * FROM "User"',
+        );
+        globalErrorHandler(prismaError, {} as any, res, next);
+
+        expect(statusFn).toHaveBeenCalledWith(500);
+        expect(jsonFn).toHaveBeenCalledWith({
+          error: "An unexpected internal server error occurred",
+          code: "INTERNAL_SERVER_ERROR",
+        });
+      } finally {
+        process.env.NODE_ENV = prevEnv;
+      }
+    });
+
+    it("aggregates PostgreSQL GROUP BY report rows identically to row-level aggregation", () => {
+      const grouped = aggregateGroupedReportMetrics([
+        { status: "APPROVED", _count: { _all: 3 }, _sum: { amount: "1000.00" } },
+        { status: "PENDING_REVIEW", _count: { _all: 1 }, _sum: { amount: "150.00" } },
+        { status: "REJECTED", _count: { _all: 1 }, _sum: { amount: "100.00" } },
+      ]);
+
+      expect(grouped).toEqual(
+        aggregateReportMetrics([
+          { status: "APPROVED", amount: "500.00" },
+          { status: "APPROVED", amount: "200.00" },
+          { status: "APPROVED", amount: "300.00" },
+          { status: "PENDING_REVIEW", amount: "150.00" },
+          { status: "REJECTED", amount: "100.00" },
+        ]),
+      );
+      expect(aggregateGroupedReportMetrics([])).toEqual(aggregateReportMetrics([]));
     });
   });
 });
