@@ -59,9 +59,9 @@ $$\text{SRS Requirement} \iff \text{Feature ID} \iff \text{Sprint Plan} \iff \te
 
 | Requirement ID | Quality Attribute | Target Standard                                                      | Implementing Feature(s)                    | Primary Test ID(s)                           |                    Verification Status                     |
 | :------------- | :---------------- | :------------------------------------------------------------------- | :----------------------------------------- | :------------------------------------------- | :--------------------------------------------------------: |
-| **NFR-01**     | Security          | Bcrypt 10 rounds, HTTP-only JWT cookies, server-side RBAC            | `FEAT-01`, `FEAT-02`, `FEAT-13`            | `TEST-UNIT-01`, `TEST-INT-01`, `TEST-INT-02` |                          `PASSED`                          |
+| **NFR-01**     | Security          | Bcrypt 10 rounds, HTTP-only/Secure cookies, headers, rate limiting, safe errors, server-side RBAC | `FEAT-01`, `FEAT-02`, `FEAT-13` | `TEST-UNIT-01`, `TEST-UNIT-07`, `TEST-INT-01`, `TEST-INT-02`, `TEST-INT-11` | `PASSED` |
 | **NFR-02**     | Usability         | Accessible forms, live validation, clear statuses, responsive layout | `FEAT-05`, `FEAT-06`, `FEAT-12`, `FEAT-14` | `TEST-COMP-01`, `TEST-COMP-02`, `TEST-COMP-05` | `PASSED` |
-| **NFR-03**     | Performance       | API response time under 3.0s under expected loads                    | `FEAT-13`                                  | Performance Benchmark Test (`FEAT-13`)       |                         `PLANNED`                          |
+| **NFR-03**     | Performance       | API response time under 3.0s under expected loads                    | `FEAT-13`                                  | `TEST-INT-12`                                |                          `PASSED`                          |
 | **NFR-04**     | Reliability       | PostgreSQL ACID persistence, state machine protection                | `FEAT-07`, `FEAT-09`, `FEAT-13`            | `TEST-INT-01`, `TEST-INT-06`                 | `PARTIALLY VERIFIED`<br>(Auth & Review persistence passed) |
 | **NFR-05**     | Maintainability   | Decoupled 3-tier architecture, automated test suites                 | `FEAT-13`, `FEAT-14`                       | Automated test suites (`FEAT-14`)            |        `PLANNED`<br>(Verified across all 3 sprints)        |
 
@@ -103,7 +103,7 @@ $$\text{SRS Requirement} \iff \text{Feature ID} \iff \text{Sprint Plan} \iff \te
 | `FEAT-10` | Multi-Criteria Request Filtering & Search | `TEST-INT-09`, `TEST-E2E-04` |
 | `FEAT-11` | Status Breakdown & Financial Metrics Reporting | `TEST-UNIT-06`, `TEST-INT-10`, `TEST-E2E-04` |
 | `FEAT-12` | Enhanced Form Validation & Numeric Boundary Checking | `TEST-UNIT-05`, `TEST-COMP-02`, `TEST-COMP-03` |
-| `FEAT-13` | System Performance & Security Hardening | `TEST-UNIT-01`, `TEST-INT-01`, `TEST-INT-02`, `TEST-E2E-03`; no dedicated performance benchmark is specified |
+| `FEAT-13` | System Performance & Security Hardening | `TEST-UNIT-01`, `TEST-UNIT-07`, `TEST-INT-01`, `TEST-INT-02`, `TEST-INT-11`, `TEST-INT-12`, `TEST-E2E-03` |
 | `FEAT-14` | End-to-End System Verification & Release Packaging | `TEST-UNIT-01`–`TEST-UNIT-06`, `TEST-INT-01`–`TEST-INT-10`, `TEST-COMP-01`–`TEST-COMP-05`, `TEST-E2E-01`–`TEST-E2E-05`; no dedicated packaging/deployment test is specified |
 
 ## 7. Coverage Analysis Summary

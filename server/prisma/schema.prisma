@@ -79,6 +79,10 @@ model PurchaseRequest {
   @@index([reviewerId])
   @@index([status])
   @@index([createdAt])
+  @@index([requesterId, createdAt])
+  @@index([requesterId, status, createdAt])
+  @@index([reviewerId, createdAt])
+  @@index([reviewerId, status, createdAt])
 }
 
 model RequestHistory {

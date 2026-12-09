@@ -14,19 +14,38 @@ router.use(requireAuth);
  */
 async function generateUniqueRequestNumber(): Promise<string> {
   const year = new Date().getFullYear();
-  const count = await prisma.purchaseRequest.count();
-  let counter = count + 1;
-  let requestNumber = `PR-${year}-${String(counter).padStart(5, "0")}`;
+  const prefix = `PR-${year}-`;
+  const latestNumeric = await prisma.purchaseRequest.findFirst({
+    where: {
+      requestNumber: {
+        gte: `${prefix}00000`,
+        lte: `${prefix}99999`,
+      },
+    },
+    orderBy: { requestNumber: "desc" },
+    select: { requestNumber: true },
+  });
 
+  let counter = 1;
+  if (latestNumeric) {
+    const parsed = Number.parseInt(latestNumeric.requestNumber.slice(prefix.length), 10);
+    if (!Number.isNaN(parsed) && parsed >= 1) {
+      counter = parsed + 1;
+    }
+  }
+
+  let requestNumber = `${prefix}${String(counter).padStart(5, "0")}`;
   let existing = await prisma.purchaseRequest.findUnique({
     where: { requestNumber },
+    select: { id: true },
   });
 
   while (existing) {
     counter += 1;
-    requestNumber = `PR-${year}-${String(counter).padStart(5, "0")}`;
+    requestNumber = `${prefix}${String(counter).padStart(5, "0")}`;
     existing = await prisma.purchaseRequest.findUnique({
       where: { requestNumber },
+      select: { id: true },
     });
   }
 
@@ -203,25 +222,25 @@ router.post("/", requireRole(["REQUESTER"]), async (req, res): Promise<void> => 
     return;
   }
 
-  const assignedReviewer = await prisma.user.findFirst({
-    where: {
-      id: parsedReviewerId,
-      role: "REVIEWER",
-      isActive: true,
-    },
-  });
-
-  if (!assignedReviewer) {
-    res.status(400).json({
-      error: "Assigned reviewer does not exist or is not an active reviewer",
-      code: "VALIDATION_ERROR",
-    });
-    return;
-  }
-
   const targetStatus = status === "DRAFT" ? "DRAFT" : "PENDING_REVIEW";
 
   try {
+    const assignedReviewer = await prisma.user.findFirst({
+      where: {
+        id: parsedReviewerId,
+        role: "REVIEWER",
+        isActive: true,
+      },
+    });
+
+    if (!assignedReviewer) {
+      res.status(400).json({
+        error: "Assigned reviewer does not exist or is not an active reviewer",
+        code: "VALIDATION_ERROR",
+      });
+      return;
+    }
+
     const requestNumber = await generateUniqueRequestNumber();
 
     const result = await prisma.$transaction(async (tx) => {

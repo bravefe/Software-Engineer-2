@@ -35,9 +35,12 @@
   - `jsonwebtoken` for generating and verifying signed JWT session tokens.
   - `bcrypt` for salted password hashing (10 salt rounds), guaranteeing no plaintext password storage (NFR-01).
 - **Middleware:**
+  - `securityHeaders` for defensive HTTP security headers (`Content-Security-Policy`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy`, and production `Strict-Transport-Security`) with `X-Powered-By` disabled.
+  - `rateLimiter` (`loginRateLimiter`, `authRateLimiter`, `mutationRateLimiter`, `apiRateLimiter`) enforcing per-IP request rate limits and HTTP `429 Too Many Requests` (`Retry-After`, `RateLimit-*` headers).
   - `cookie-parser` for reading secure, HTTP-only session cookies.
   - `cors` for Cross-Origin Resource Sharing control with credentials support.
-  - `express.json()` for parsing incoming JSON request payloads.
+  - `express.json({ limit: "100kb" })` for bounded JSON request payload parsing.
+  - `apiNotFoundHandler` and `globalErrorHandler` preventing stack traces, SQL details, and internal file paths from leaking in error responses.
 
 * Runtime Environment: Node.js
 * Framework: Express.js
@@ -147,7 +150,7 @@ flowchart TD
   - `reviewerId` $\rightarrow$ `User.id` (`onDelete: Restrict`)
   - `requestId` in `RequestHistory` $\rightarrow$ `PurchaseRequest.id` (`onDelete: Cascade`)
   - `actorId` in `RequestHistory` $\rightarrow$ `User.id` (`onDelete: Restrict`)
-- Strategic database indexes on query filters: `[requesterId]`, `[reviewerId]`, `[status]`, `[createdAt]`.
+- Strategic database indexes on query filters: `[requesterId]`, `[reviewerId]`, `[status]`, `[createdAt]`, and composite indexes `[requesterId, createdAt]`, `[requesterId, status, createdAt]`, `[reviewerId, createdAt]`, and `[reviewerId, status, createdAt]`.
 
 ### 2.5 Component Communication
 

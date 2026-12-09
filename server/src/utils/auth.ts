@@ -1,8 +1,32 @@
 import bcrypt from "bcrypt";
+import type { CookieOptions } from "express";
 import { createHash, randomBytes } from "node:crypto";
 
 export const COOKIE_NAME = "macau678_session";
 export const SESSION_DURATION_MS = 8 * 60 * 60 * 1000;
+
+export function getSessionCookieOptions(
+  nodeEnv: string | undefined = process.env.NODE_ENV,
+): CookieOptions {
+  return {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: nodeEnv === "production",
+    maxAge: SESSION_DURATION_MS,
+    path: "/",
+  };
+}
+
+export function getClearSessionCookieOptions(
+  nodeEnv: string | undefined = process.env.NODE_ENV,
+): CookieOptions {
+  return {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: nodeEnv === "production",
+    path: "/",
+  };
+}
 
 export function createSessionToken(): string {
   return randomBytes(32).toString("base64url");

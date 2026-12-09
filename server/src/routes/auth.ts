@@ -1,11 +1,25 @@
 import { Router } from "express";
 import { requireAuth } from "../middleware/auth";
+import { loginRateLimiter } from "../middleware/rateLimiter";
 import { prisma } from "../prisma";
-import { COOKIE_NAME, createSessionToken, hashSessionToken, SESSION_DURATION_MS, verifyPassword } from "../utils/auth";
+import {
+  COOKIE_NAME,
+  createSessionToken,
+  getClearSessionCookieOptions,
+  getSessionCookieOptions,
+  hashSessionToken,
+  SESSION_DURATION_MS,
+  verifyPassword,
+} from "../utils/auth";
 
 const router = Router();
 
-router.post("/login", async (req, res): Promise<void> => {
+router.use((_req, res, next) => {
+  res.setHeader("Cache-Control", "no-store");
+  next();
+});
+
+router.post("/login", loginRateLimiter, async (req, res): Promise<void> => {
   const { email, password } = req.body || {};
 
   if (
@@ -55,13 +69,7 @@ router.post("/login", async (req, res): Promise<void> => {
       },
     });
 
-    res.cookie(COOKIE_NAME, token, {
-      httpOnly: true,
-      sameSite: "lax",
-      secure: process.env.NODE_ENV === "production",
-      maxAge: SESSION_DURATION_MS,
-      path: "/",
-    });
+    res.cookie(COOKIE_NAME, token, getSessionCookieOptions());
 
     res.status(200).json({
       user: {
@@ -81,19 +89,22 @@ router.post("/login", async (req, res): Promise<void> => {
 
 router.post("/logout", async (req, res): Promise<void> => {
   const token = req.cookies?.[COOKIE_NAME];
-  if (typeof token === "string") {
-    await prisma.session.deleteMany({ where: { id: hashSessionToken(token) } });
-  }
-  res.clearCookie(COOKIE_NAME, {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
-  });
+  res.clearCookie(COOKIE_NAME, getClearSessionCookieOptions());
 
-  res.status(200).json({
-    message: "Logged out successfully",
-  });
+  try {
+    if (typeof token === "string" && token.length > 0) {
+      await prisma.session.deleteMany({ where: { id: hashSessionToken(token) } });
+    }
+
+    res.status(200).json({
+      message: "Logged out successfully",
+    });
+  } catch {
+    res.status(500).json({
+      error: "Authentication service error",
+      code: "INTERNAL_SERVER_ERROR",
+    });
+  }
 });
 
 router.get("/me", requireAuth, (req, res): void => {
