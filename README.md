@@ -44,13 +44,13 @@ Authenticated sessions are random opaque tokens whose SHA-256 hashes and expirat
 
 ```powershell
 npm run build
-npm run test:unit
+npm test            # unit, integration, and component tests (Vitest)
 npm run test:e2e
 npm run db:down
 npm run db:seed
 ```
 
-The tests corresponding to `document/test.md` are currently registered as TODOs under `tests/server`, `tests/client`, and `tests/e2e`. Unit, integration/API, and component cases use Vitest; browser journey cases use Playwright. They are placeholders and do not verify application behavior until implemented.
+The test cases in `document/sts.md` are implemented under `tests/server` (unit and integration/API, against the local PostgreSQL database), `tests/client` (component), and `tests/e2e` (Playwright, including desktop 1280x720 and tablet 768x1024 checks in `TEST-E2E-05`). Run `npx playwright install chromium` once before the first E2E run. `npm run test:all` runs the complete regression suite. The Version 1.0.0 release record is in `document/release-1.0.0.md`.
 
 `npm run db:down` stops the database but keeps its named volume. To remove the local database and its data, run `docker compose -f database/docker-compose.yml down --volumes`.
 

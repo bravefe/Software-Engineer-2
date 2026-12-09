@@ -30,13 +30,13 @@
 | TEST-COMP-02 | Purchase Request Form & Character Counters           | `tests/client/components.test.tsx`                                         | PASSED             |
 | TEST-COMP-03 | Review Decision Modal & Mandatory Reason Enforcement | `tests/client/components.test.tsx`                                         | PASSED             |
 | TEST-COMP-04 | History Timeline Presentation                        | `tests/client/components.test.tsx`                                         | PASSED             |
-| TEST-COMP-05 | Dynamic Navigation Bar Role Rendering                | `tests/client/components.test.tsx`                                         | PASSED             |
+| TEST-COMP-05 | Dynamic Navigation Bar Role Rendering & Responsive Toggle | `tests/client/components.test.tsx`                                    | PASSED             |
 | TEST-E2E-01  | Full Purchase Approval Journey                       | `tests/e2e/purchase-approval.spec.ts`                                      | PASSED             |
 | UAT-TC-03    | Draft Privacy and Reviewer Timeline Visibility       | `tests/e2e/purchase-approval.spec.ts` + `tests/server/integration.test.ts` | PASSED             |
 | TEST-E2E-02  | Purchase Rejection Journey with Mandatory Reason     | `tests/e2e/purchase-approval.spec.ts`                                      | PASSED             |
 | TEST-E2E-03  | Security & Authorization Boundary Checks             | `tests/e2e/purchase-approval.spec.ts`                                      | PASSED             |
-| TEST-E2E-04  | Multi-Criteria Filter & Reports Journey              | Not yet implemented                                                        | PLANNED (Sprint 2) |
-| TEST-E2E-05  | Cross-Viewport Responsive Design Verification        | Not yet implemented                                                        | PLANNED (Sprint 3) |
+| TEST-E2E-04  | Multi-Criteria Filter & Reports Journey              | `tests/e2e/purchase-approval.spec.ts`                                      | PASSED             |
+| TEST-E2E-05  | Cross-Viewport Responsive Design Verification        | `tests/e2e/purchase-approval.spec.ts`                                      | PASSED             |
 | TEST-E2E-06  | Pending Request Edit and Withdrawal                  | `tests/e2e/purchase-approval.spec.ts`                                      | PASSED             |
 
 ---
@@ -404,6 +404,7 @@ The testing strategy for the Macau678 Purchase Approval System implements a mult
   4. Mount `<ProtectedRoute />` unauthenticated. Assert redirected to `/login`.
   5. Mount `<ProtectedRoute allowedRoles={['REVIEWER']} />` as Requester. Assert "Access Denied" message is displayed.
   6. Mount `<ProtectedRoute allowedRoles={['REVIEWER']} />` as Reviewer. Assert protected content renders.
+  7. Toggle the responsive hamburger button. Assert `aria-expanded` and the collapse `show` class change, and that following a link closes the menu.
 - **Expected Result:** Navigation dynamically adapts to the authenticated role and ProtectedRoute enforces access.
 - **Status:** `PASSED` (Verified in `tests/client/components.test.tsx`)
 
@@ -506,15 +507,15 @@ The testing strategy for the Macau678 Purchase Approval System implements a mult
 - **Test Objective:** Validate responsive UI rendering and usability on Desktop (1280x720) and Tablet (768x1024) profiles.
 - **Related Requirements:** NFR-02
 - **Related Features:** `FEAT-13`, `FEAT-14`
-- **Preconditions:** Playwright configured with desktop and tablet viewport emulation.
+- **Preconditions:** Playwright `test.use` viewport emulation for Desktop (1280x720) and Tablet (768x1024, touch enabled). The navbar collapses below Bootstrap's `lg` breakpoint (992px).
 - **Test Steps:**
-  1. Launch Playwright under Desktop viewport (1280x720).
-  2. Verify standard navigation bar and table columns render without horizontal overflow.
-  3. Launch Playwright under Tablet viewport (768x1024).
-  4. Verify navigation collapses into responsive hamburger menu and tables stack gracefully.
-  5. Fill and submit a purchase request on tablet viewport to confirm touch accessibility.
+  1. Desktop (1280x720): verify the hamburger toggler is hidden and the role navigation links are visible.
+  2. Desktop: submit a request, then verify the Requester dashboard columns, Reviewer queue, and Reports page render without page-level horizontal overflow.
+  3. Tablet (768x1024): verify the navigation is collapsed behind the hamburger toggler and opens on tap.
+  4. Tablet: navigate through the menu, fill and submit a purchase request with touch taps, and verify `Pending Review`.
+  5. Tablet: verify wide tables scroll within their `.table-responsive` wrapper with no page-level horizontal overflow; as the Reviewer, approve the request and open Reports.
 - **Expected Result:** Application renders cleanly across target viewports meeting usability requirements (NFR-02).
-- **Status:** `PLANNED` (Sprint 3)
+- **Status:** `PASSED` (Verified in `tests/e2e/purchase-approval.spec.ts`)
 
 ### TEST-E2E-06: Pending Request Edit and Withdrawal
 

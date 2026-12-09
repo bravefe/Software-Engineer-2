@@ -60,7 +60,7 @@ export default function RequesterDashboard() {
 
   return (
     <div className="container py-4">
-      <div className="d-flex justify-content-between align-items-center mb-4">
+      <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
           <h1 className="h3 mb-1">My Purchase Requests</h1>
           <p className="text-muted mb-0">Track and manage your submitted purchase requests</p>
@@ -87,7 +87,7 @@ export default function RequesterDashboard() {
         <div className="card-body">
           <form onSubmit={handleApplyFilters} data-testid="filter-form">
             <div className="row g-3 align-items-end">
-              <div className="col-12 col-md-3">
+              <div className="col-12 col-md-6 col-lg-3">
                 <label htmlFor="filter-status" className="form-label small fw-semibold">
                   Status
                 </label>
@@ -108,7 +108,7 @@ export default function RequesterDashboard() {
                 </select>
               </div>
 
-              <div className="col-12 col-md-2">
+              <div className="col-6 col-md-6 col-lg-2">
                 <label htmlFor="filter-start-date" className="form-label small fw-semibold">
                   Start Date
                 </label>
@@ -122,7 +122,7 @@ export default function RequesterDashboard() {
                 />
               </div>
 
-              <div className="col-12 col-md-2">
+              <div className="col-6 col-md-6 col-lg-2">
                 <label htmlFor="filter-end-date" className="form-label small fw-semibold">
                   End Date
                 </label>
@@ -136,7 +136,7 @@ export default function RequesterDashboard() {
                 />
               </div>
 
-              <div className="col-12 col-md-3">
+              <div className="col-12 col-md-6 col-lg-3">
                 <label htmlFor="filter-search" className="form-label small fw-semibold">
                   Keyword Search
                 </label>
@@ -151,7 +151,7 @@ export default function RequesterDashboard() {
                 />
               </div>
 
-              <div className="col-12 col-md-2 d-flex gap-2">
+              <div className="col-12 col-lg-2 d-flex gap-2">
                 <button type="submit" className="btn btn-primary flex-grow-1" id="filter-submit-btn">
                   Filter
                 </button>

@@ -2367,6 +2367,7 @@ describe("Integration and API tests: Authentication & Authorization", () => {
       });
 
       await prisma.purchaseRequest.createMany({ data: batchData });
+      await prisma.$executeRawUnsafe("ANALYZE \"PurchaseRequest\"");
     });
 
     afterAll(async () => {
