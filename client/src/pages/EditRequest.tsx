@@ -37,9 +37,13 @@ export default function EditRequest() {
       return;
     }
 
+    let isMounted = true;
+    setIsLoading(true);
+
     fetchRequestById(requestId)
       .then(async (reqData) => {
         const revData = reqData.status === "DRAFT" || reqData.status === "RETURNED" ? await fetchReviewers() : [];
+        if (!isMounted) return;
         setRequest(reqData);
         setReviewers(revData);
 
@@ -50,11 +54,19 @@ export default function EditRequest() {
         setReviewerId(String(reqData.reviewerId));
       })
       .catch((err) => {
-        setErrorMessage(err.message || "Failed to load request data");
+        if (isMounted) {
+          setErrorMessage(err.message || "Failed to load request data");
+        }
       })
       .finally(() => {
-        setIsLoading(false);
+        if (isMounted) {
+          setIsLoading(false);
+        }
       });
+
+    return () => {
+      isMounted = false;
+    };
   }, [requestId]);
 
   const trimmedTitle = title.trim();
@@ -328,7 +340,7 @@ export default function EditRequest() {
                   )}
                 </div>
 
-                <div className="d-flex justify-content-end gap-2">
+                <div className="d-flex flex-wrap justify-content-end gap-2">
                   <button
                     type="button"
                     className="btn btn-outline-secondary"

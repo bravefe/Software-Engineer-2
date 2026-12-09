@@ -39,7 +39,8 @@ class SmokeTests(unittest.TestCase):
 
     @patch.dict('os.environ', {'SMOKE_EMAIL': 'smoke@example.test', 'SMOKE_PASSWORD': 'test-only'}, clear=True)
     def test_optional_login_reuses_cookie_session(self):
-        with patch.object(smoke, 'request', side_effect=self.response) as req:
+        with patch.object(smoke.urllib.request, 'build_opener', return_value=object()), \
+                patch.object(smoke, 'request', side_effect=self.response) as req:
             smoke.check('https://demo.test')
 
         calls = req.call_args_list[3:]
@@ -82,7 +83,8 @@ class SmokeTests(unittest.TestCase):
             if path == '/api/auth/me':
                 raise ValueError('Broken response')
             return self.response(base, path, data, opener)
-        with patch.object(smoke, 'request', side_effect=broken_me) as req:
+        with patch.object(smoke.urllib.request, 'build_opener', return_value=object()), \
+                patch.object(smoke, 'request', side_effect=broken_me) as req:
             with self.assertRaisesRegex(RuntimeError, 'Login smoke'):
                 smoke.check('https://demo.test')
             self.assertEqual(req.call_args.args[1], '/api/auth/logout')

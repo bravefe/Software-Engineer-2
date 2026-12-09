@@ -2,7 +2,7 @@ import { PurchaseRequestStatus, Prisma } from "@prisma/client";
 import { Router } from "express";
 import { requireAuth, requireRole } from "../middleware/auth";
 import { prisma } from "../prisma";
-import { aggregateReportMetrics, reportStatuses } from "../utils/reports";
+import { aggregateGroupedReportMetrics, reportStatuses } from "../utils/reports";
 
 const router = Router();
 
@@ -73,11 +73,13 @@ router.get("/summary", async (req, res): Promise<void> => {
   }
 
   try {
-    const requests = await prisma.purchaseRequest.findMany({
+    const grouped = await prisma.purchaseRequest.groupBy({
+      by: ["status"],
       where: result.where,
-      select: { status: true, amount: true },
+      _count: { _all: true },
+      _sum: { amount: true },
     });
-    res.status(200).json(aggregateReportMetrics(requests));
+    res.status(200).json(aggregateGroupedReportMetrics(grouped));
   } catch {
     res.status(500).json({
       error: "Failed to fetch report summary",
