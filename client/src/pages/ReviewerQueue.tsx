@@ -112,7 +112,7 @@ export default function ReviewerQueue() {
             data-testid="reviewer-filter-form"
           >
             <div className="row g-3 align-items-end">
-              <div className="col-12 col-md-3">
+              <div className="col-12 col-md-6 col-lg-3">
                 <label
                   htmlFor="reviewer-filter-status"
                   className="form-label small fw-semibold"
@@ -135,7 +135,7 @@ export default function ReviewerQueue() {
                 </select>
               </div>
 
-              <div className="col-12 col-md-2">
+              <div className="col-6 col-md-6 col-lg-2">
                 <label
                   htmlFor="reviewer-filter-start-date"
                   className="form-label small fw-semibold"
@@ -152,7 +152,7 @@ export default function ReviewerQueue() {
                 />
               </div>
 
-              <div className="col-12 col-md-2">
+              <div className="col-6 col-md-6 col-lg-2">
                 <label
                   htmlFor="reviewer-filter-end-date"
                   className="form-label small fw-semibold"
@@ -169,7 +169,7 @@ export default function ReviewerQueue() {
                 />
               </div>
 
-              <div className="col-12 col-md-3">
+              <div className="col-12 col-md-6 col-lg-3">
                 <label
                   htmlFor="reviewer-filter-search"
                   className="form-label small fw-semibold"
@@ -187,7 +187,7 @@ export default function ReviewerQueue() {
                 />
               </div>
 
-              <div className="col-12 col-md-2 d-flex gap-2">
+              <div className="col-12 col-lg-2 d-flex gap-2">
                 <button
                   type="submit"
                   className="btn btn-primary flex-grow-1"

@@ -507,10 +507,147 @@ test("TEST-E2E-04: multi-criteria filter and search across requester and reviewe
   await signOut(page);
 });
 
-test.fixme(
-  "TEST-E2E-05: cross-viewport responsive design verification (outside Issue 6 scope)",
-  async () => {},
-);
+async function expectNoHorizontalOverflow(page: Page) {
+  const overflow = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+  }));
+  expect(
+    overflow.scrollWidth,
+    `page overflows horizontally (${overflow.scrollWidth}px > ${overflow.clientWidth}px)`,
+  ).toBeLessThanOrEqual(overflow.clientWidth);
+}
+
+async function openTabletMenu(page: Page) {
+  const toggler = page.getByTestId("navbar-toggler");
+  if ((await toggler.getAttribute("aria-expanded")) !== "true") {
+    await toggler.click();
+  }
+  await expect(page.getByTestId("navbar-collapse")).toBeVisible();
+}
+
+async function tabletSignIn(
+  page: Page,
+  user: { email: string; name: string; role: "REQUESTER" | "REVIEWER" },
+) {
+  await page.goto("/login");
+  await page.getByLabel("Email address").fill(user.email);
+  await page.getByLabel("Password").fill(password);
+  await page.getByRole("button", { name: "Sign In" }).click();
+  await expect(page).not.toHaveURL(/\/login$/);
+  await openTabletMenu(page);
+  await expect(page.getByText(`${user.name} (${user.role})`, { exact: true })).toBeVisible();
+}
+
+async function tabletSignOut(page: Page) {
+  await openTabletMenu(page);
+  await page.getByRole("button", { name: "Sign Out" }).click();
+  await openTabletMenu(page);
+  await expect(page.getByRole("link", { name: "Sign In" })).toBeVisible();
+}
+
+test.describe("TEST-E2E-05: cross-viewport responsive design verification", () => {
+  test.describe("desktop 1280x720", () => {
+    test.use({ viewport: { width: 1280, height: 720 } });
+
+    test("TEST-E2E-05: desktop renders expanded navigation and tables without overflow", async ({
+      page,
+    }) => {
+      await page.goto("/login");
+      await expect(page.getByTestId("navbar-toggler")).toBeHidden();
+      await expect(page.getByRole("link", { name: "Sign In" })).toBeVisible();
+      await expectNoHorizontalOverflow(page);
+
+      await signIn(page, users.requester1);
+      const title = `Responsive Desktop Request ${runId}`;
+      await createRequest(page, title, users.reviewer1.id, true);
+      await expectNoHorizontalOverflow(page);
+
+      await page.goto("/requester/dashboard");
+      const desktopNav = page.getByTestId("navbar-collapse");
+      await expect(desktopNav.getByRole("link", { name: "My Requests", exact: true })).toBeVisible();
+      await expect(desktopNav.getByRole("link", { name: "New Request", exact: true })).toBeVisible();
+      const row = page.getByRole("row").filter({ hasText: title });
+      await expect(row).toBeVisible();
+      for (const header of ["Request #", "Title", "Amount", "Reviewer", "Status", "Created Date", "Actions"]) {
+        await expect(page.getByRole("columnheader", { name: header, exact: true })).toBeVisible();
+      }
+      await expectNoHorizontalOverflow(page);
+      await signOut(page);
+
+      await signIn(page, users.reviewer1);
+      await page.goto("/reviewer/queue");
+      await expect(page.getByRole("row").filter({ hasText: title })).toBeVisible();
+      await expectNoHorizontalOverflow(page);
+      await page.goto("/reports");
+      await expect(page.getByRole("heading", { name: "Purchase Request Reports" })).toBeVisible();
+      await expect(page.getByTestId("report-total-count")).toBeVisible();
+      await expectNoHorizontalOverflow(page);
+      await signOut(page);
+    });
+  });
+
+  test.describe("tablet 768x1024", () => {
+    test.use({ viewport: { width: 768, height: 1024 }, hasTouch: true });
+
+    test("TEST-E2E-05: tablet collapses navigation and supports the request workflow", async ({
+      page,
+    }) => {
+      await page.goto("/login");
+      const toggler = page.getByTestId("navbar-toggler");
+      await expect(toggler).toBeVisible();
+      await expect(page.getByTestId("navbar-collapse")).toBeHidden();
+      await expectNoHorizontalOverflow(page);
+
+      await tabletSignIn(page, users.requester1);
+
+      // Navigate through the hamburger menu with touch taps.
+      await page.getByRole("link", { name: "New Request" }).tap();
+      await expect(page.getByRole("heading", { name: "Create Purchase Request" })).toBeVisible();
+      await expect(page.getByTestId("navbar-collapse")).toBeHidden();
+      await expectNoHorizontalOverflow(page);
+
+      const title = `Responsive Tablet Request ${runId}`;
+      await page.locator("#request-title").tap();
+      await page.locator("#request-title").fill(title);
+      await page.locator("#request-amount").fill("820.50");
+      await page.locator("#request-reviewer").selectOption(String(users.reviewer1.id));
+      await page.locator("#request-description").fill("Tablet viewport purchase request.");
+      await page.locator("#request-justification").fill("Verify touch accessibility on tablets.");
+      const submit = page.getByRole("button", { name: "Submit for Review" });
+      await expect(submit).toBeInViewport();
+      await submit.tap();
+      await expect(page.getByRole("heading", { name: title })).toBeVisible();
+      await expectStatus(page, "pending_review");
+      await expectNoHorizontalOverflow(page);
+
+      await openTabletMenu(page);
+      await page.getByRole("link", { name: "My Requests" }).tap();
+      await expect(page.getByRole("row").filter({ hasText: title })).toBeVisible();
+      // Wide tables scroll inside their responsive wrapper instead of the page.
+      await expect(page.locator(".table-responsive").first()).toBeVisible();
+      await expectNoHorizontalOverflow(page);
+      await tabletSignOut(page);
+
+      await tabletSignIn(page, users.reviewer1);
+      await page.getByRole("link", { name: "Review Queue" }).tap();
+      const queueRow = page.getByRole("row").filter({ hasText: title });
+      await expect(queueRow).toBeVisible();
+      await expectNoHorizontalOverflow(page);
+      await queueRow.getByRole("link", { name: "Review Request" }).tap();
+      await page.getByRole("button", { name: "Approve", exact: true }).tap();
+      await page.getByRole("dialog").getByRole("button", { name: "Confirm Approval" }).tap();
+      await expectStatus(page, "approved");
+      await expectNoHorizontalOverflow(page);
+
+      await openTabletMenu(page);
+      await page.getByRole("link", { name: "Reports" }).tap();
+      await expect(page.getByRole("heading", { name: "Purchase Request Reports" })).toBeVisible();
+      await expectNoHorizontalOverflow(page);
+      await tabletSignOut(page);
+    });
+  });
+});
 
 test("TEST-E2E-06: pending request edit, reviewer visibility, withdrawal, and terminal protection", async ({
   page,

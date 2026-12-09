@@ -340,7 +340,7 @@ export default function EditRequest() {
                   )}
                 </div>
 
-                <div className="d-flex justify-content-end gap-2">
+                <div className="d-flex flex-wrap justify-content-end gap-2">
                   <button
                     type="button"
                     className="btn btn-outline-secondary"

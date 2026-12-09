@@ -88,7 +88,7 @@ export default function Reports() {
         <div className="card-body">
           <form onSubmit={handleApplyFilters}>
             <div className="row g-3 align-items-end">
-              <div className="col-12 col-md-4">
+              <div className="col-12 col-md-6 col-lg-4">
                 <label htmlFor="report-status" className="form-label">
                   Status
                 </label>
@@ -107,7 +107,7 @@ export default function Reports() {
                   ))}
                 </select>
               </div>
-              <div className="col-12 col-md-3">
+              <div className="col-6 col-md-6 col-lg-3">
                 <label htmlFor="report-start-date" className="form-label">
                   Start Date
                 </label>
@@ -120,7 +120,7 @@ export default function Reports() {
                   onChange={(event) => setStartDateFilter(event.target.value)}
                 />
               </div>
-              <div className="col-12 col-md-3">
+              <div className="col-6 col-md-6 col-lg-3">
                 <label htmlFor="report-end-date" className="form-label">
                   End Date
                 </label>
@@ -133,7 +133,7 @@ export default function Reports() {
                   onChange={(event) => setEndDateFilter(event.target.value)}
                 />
               </div>
-              <div className="col-12 col-md-2 d-flex gap-2">
+              <div className="col-12 col-lg-2 d-flex gap-2">
                 <button type="submit" className="btn btn-primary flex-grow-1" id="report-filter-submit">
                   Filter
                 </button>

@@ -29,7 +29,7 @@ $$\text{SRS Requirement} \iff \text{Feature ID} \iff \text{Sprint Plan} \iff \te
 | :------------- | :---------------------------------------------------------------- | :------------------------------ | :---------: | :------------------------------------------------------------------------------------------ | :-------------------------------- | :---------------------------------------------------------------: |
 | **FR-01**      | User login, logout, and role identification                       | `FEAT-01`, `FEAT-02`            |  Sprint 1   | `TEST-UNIT-01`, `TEST-INT-01`, `TEST-INT-02`, `TEST-COMP-01`, `TEST-COMP-05`                | Unit, Integration, Component      |                             `PASSED`                              |
 | **FR-02**      | Create and submit purchase requests with required details         | `FEAT-03`, `FEAT-04`, `FEAT-12` | Sprint 1, 2 | `TEST-UNIT-05`, `TEST-INT-03`, `TEST-COMP-02`, `TEST-E2E-01`                                | Unit, Integration, Component, E2E | `PASSED` |
-| **FR-03**      | View submitted requests and assigned requests                     | `FEAT-05`, `FEAT-06`            |  Sprint 1   | `TEST-INT-04`, `TEST-INT-05`, `TEST-E2E-01`, `TEST-E2E-03`                                 | Integration, E2E                  | `PARTIALLY VERIFIED`<br>(API scoping and E2E journeys passed) |
+| **FR-03**      | View submitted requests and assigned requests                     | `FEAT-05`, `FEAT-06`            |  Sprint 1   | `TEST-INT-04`, `TEST-INT-05`, `TEST-E2E-01`, `TEST-E2E-03`, `TEST-E2E-04`                  | Integration, E2E                  | `PASSED` |
 | **FR-04**      | Review requests (approve, reject with reason, return with reason) | `FEAT-07`, `FEAT-12`            | Sprint 1, 2 | `TEST-UNIT-03`, `TEST-UNIT-04`, `TEST-INT-06`, `TEST-COMP-03`, `TEST-E2E-01`, `TEST-E2E-02`, `TEST-E2E-03` | Unit, Integration, Component, E2E | `PASSED` |
 | **FR-05**      | Edit own draft/pending/returned requests; withdraw pending requests | `FEAT-08` | Sprint 1 / Change 7.2 | `TEST-UNIT-03`, `TEST-INT-07`, `TEST-E2E-01`, `TEST-E2E-06`, `AC-13` | Unit, Integration, E2E | `PASSED` |
 | **FR-06**      | Record and view chronological request audit history               | `FEAT-09`                       |  Sprint 1   | `TEST-INT-08`, `TEST-COMP-04`, `TEST-E2E-01`, `TEST-E2E-02`                                | Integration, Component, E2E       | `PASSED` |
@@ -60,10 +60,10 @@ $$\text{SRS Requirement} \iff \text{Feature ID} \iff \text{Sprint Plan} \iff \te
 | Requirement ID | Quality Attribute | Target Standard                                                      | Implementing Feature(s)                    | Primary Test ID(s)                           |                    Verification Status                     |
 | :------------- | :---------------- | :------------------------------------------------------------------- | :----------------------------------------- | :------------------------------------------- | :--------------------------------------------------------: |
 | **NFR-01**     | Security          | Bcrypt 10 rounds, HTTP-only/Secure cookies, headers, rate limiting, safe errors, server-side RBAC | `FEAT-01`, `FEAT-02`, `FEAT-13` | `TEST-UNIT-01`, `TEST-UNIT-07`, `TEST-INT-01`, `TEST-INT-02`, `TEST-INT-11` | `PASSED` |
-| **NFR-02**     | Usability         | Accessible forms, live validation, clear statuses, responsive layout | `FEAT-05`, `FEAT-06`, `FEAT-12`, `FEAT-14` | `TEST-COMP-01`, `TEST-COMP-02`, `TEST-COMP-05` | `PASSED` |
+| **NFR-02**     | Usability         | Accessible forms, live validation, clear statuses, responsive layout | `FEAT-05`, `FEAT-06`, `FEAT-12`, `FEAT-14` | `TEST-COMP-01`, `TEST-COMP-02`, `TEST-COMP-05`, `TEST-E2E-05` | `PASSED` |
 | **NFR-03**     | Performance       | API response time under 3.0s under expected loads                    | `FEAT-13`                                  | `TEST-INT-12`                                |                          `PASSED`                          |
-| **NFR-04**     | Reliability       | PostgreSQL ACID persistence, state machine protection                | `FEAT-07`, `FEAT-09`, `FEAT-13`            | `TEST-INT-01`, `TEST-INT-06`                 | `PARTIALLY VERIFIED`<br>(Auth & Review persistence passed) |
-| **NFR-05**     | Maintainability   | Decoupled 3-tier architecture, automated test suites                 | `FEAT-13`, `FEAT-14`                       | Automated test suites (`FEAT-14`)            |        `PLANNED`<br>(Verified across all 3 sprints)        |
+| **NFR-04**     | Reliability       | PostgreSQL ACID persistence, state machine protection                | `FEAT-07`, `FEAT-09`, `FEAT-13`            | `TEST-INT-01`, `TEST-INT-06`, `TEST-INT-07`, `TEST-INT-08`, `TEST-E2E-01` | `PASSED` |
+| **NFR-05**     | Maintainability   | Decoupled 3-tier architecture, automated test suites                 | `FEAT-13`, `FEAT-14`                       | Full regression suite (`FEAT-14`)            | `PASSED` |
 
 ---
 
@@ -108,8 +108,8 @@ $$\text{SRS Requirement} \iff \text{Feature ID} \iff \text{Sprint Plan} \iff \te
 
 ## 7. Coverage Analysis Summary
 
-- **Functional Requirement Coverage:** 8 / 8 requirements mapped. E2E-01 through E2E-03 now verify the core request, review, history, and authorization journeys; FR-02/AC-02 boundary validation and some FR-05 edit-state combinations remain partially verified.
-- **Business Rule Coverage:** BR-01, BR-03, BR-04, BR-05, BR-09, BR-10 fully verified with automated test suites.
-- **Non-Functional Requirement Coverage:** NFR-01 (Security) verified with bcrypt and JWT tests. NFR-02, NFR-03, NFR-04, and NFR-05 remain planned or partially verified until full application delivery.
-- **Acceptance Criteria Coverage:** AC-01, AC-03 through AC-12 are verified by passing tests; AC-02 is partially verified pending boundary validation.
-- **End-to-End (Playwright) Coverage:** `TEST-E2E-01` through `TEST-E2E-04` passed. `TEST-E2E-05` remains planned / FIXME for Sprint 3.
+- **Functional Requirement Coverage:** 8 / 8 requirements mapped and verified by passing automated tests.
+- **Business Rule Coverage:** BR-01 through BR-10 verified by passing automated tests.
+- **Non-Functional Requirement Coverage:** NFR-01 through NFR-05 verified; NFR-02 responsive usability is covered by `TEST-E2E-05` at 1280x720 and 768x1024.
+- **Acceptance Criteria Coverage:** AC-01 through AC-13 verified by passing tests.
+- **End-to-End (Playwright) Coverage:** `TEST-E2E-01` through `TEST-E2E-06` passed in the Version 1.0.0 release regression.

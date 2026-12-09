@@ -7,7 +7,7 @@ export default function HomePage() {
         Macau678 Purchase Approval System Version {__APP_VERSION__}
       </h1>
       <p className="lead">
-        The application foundation is ready for the Sprint 1 approval workflow.
+        Manage, review, and track university purchase approval requests across roles.
       </p>
       <Link className="btn btn-primary" to="/health">
         Check system health

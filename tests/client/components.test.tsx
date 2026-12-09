@@ -177,6 +177,37 @@ describe("Frontend component tests: Authentication and Authorization", () => {
       expect(screen.getByRole("button", { name: /sign out/i })).toBeTruthy();
     });
 
+    it("toggles responsive hamburger navigation collapse state and closes on link navigation", () => {
+      const requesterUser = {
+        id: 1,
+        name: "Alice Requester",
+        email: "alice@macau678.com",
+        role: "REQUESTER" as const,
+      };
+
+      render(
+        <MemoryRouter>
+          <AuthProvider initialUser={requesterUser}>
+            <Navbar />
+          </AuthProvider>
+        </MemoryRouter>,
+      );
+
+      const toggler = screen.getByTestId("navbar-toggler");
+      const collapse = screen.getByTestId("navbar-collapse");
+
+      expect(toggler.getAttribute("aria-expanded")).toBe("false");
+      expect(collapse.className).not.toContain("show");
+
+      fireEvent.click(toggler);
+      expect(toggler.getAttribute("aria-expanded")).toBe("true");
+      expect(collapse.className).toContain("show");
+
+      fireEvent.click(screen.getByText("My Requests"));
+      expect(toggler.getAttribute("aria-expanded")).toBe("false");
+      expect(collapse.className).not.toContain("show");
+    });
+
     it("redirects unauthenticated users attempting to access a protected route", () => {
       render(
         <MemoryRouter initialEntries={["/protected"]}>
