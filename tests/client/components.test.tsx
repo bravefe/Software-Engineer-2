@@ -804,5 +804,68 @@ describe("Frontend component tests: Authentication and Authorization", () => {
       expect(patchCalls).toHaveLength(1);
       expect(submitCalls).toHaveLength(1);
     });
+
+    it("ignores stale initial fetch under React.StrictMode so pending request edits are not overwritten", async () => {
+      const pendingRequest = makeRequest("PENDING_REVIEW");
+      let getCallCount = 0;
+      let resolveFirstGet!: (value: any) => void;
+      let resolveSecondGet!: (value: any) => void;
+
+      const fetchMock = vi.fn().mockImplementation((url: string, init?: RequestInit) => {
+        if (url === "/api/requests/42" && !init?.method) {
+          getCallCount += 1;
+          if (getCallCount === 1) {
+            return new Promise((resolve) => {
+              resolveFirstGet = resolve;
+            });
+          }
+          return new Promise((resolve) => {
+            resolveSecondGet = resolve;
+          });
+        }
+        if (url === "/api/requests/42" && init?.method === "PATCH") {
+          return Promise.resolve({
+            ok: true,
+            json: async () => ({ request: { ...pendingRequest, amount: "1750.00" } }),
+          });
+        }
+        return Promise.reject(new Error(`Unexpected fetch: ${init?.method || "GET"} ${url}`));
+      });
+      vi.stubGlobal("fetch", fetchMock);
+
+      render(
+        <React.StrictMode>
+          <MemoryRouter initialEntries={["/requests/42/edit"]}>
+            <Routes>
+              <Route path="/requests/:id/edit" element={<EditRequest />} />
+              <Route path="/requests/:id" element={<div>Request Detail Target</div>} />
+            </Routes>
+          </MemoryRouter>
+        </React.StrictMode>,
+      );
+
+      expect(getCallCount).toBe(2);
+
+      // Stale first mount fetch resolves first; form must remain loading until active mount fetch resolves
+      resolveFirstGet({ ok: true, json: async () => ({ request: pendingRequest }) });
+      await Promise.resolve();
+      expect(screen.queryByRole("heading", { name: "Edit Pending Request" })).toBeNull();
+
+      // Active second mount fetch resolves and populates the form cleanly
+      resolveSecondGet({ ok: true, json: async () => ({ request: pendingRequest }) });
+      expect(await screen.findByRole("heading", { name: "Edit Pending Request" })).toBeTruthy();
+
+      fireEvent.change(screen.getByLabelText(/Estimated Amount/i), {
+        target: { value: "1750.00" },
+      });
+      fireEvent.click(screen.getByRole("button", { name: "Save Changes" }));
+
+      expect(await screen.findByText("Request Detail Target")).toBeTruthy();
+      const patchCall = fetchMock.mock.calls.find(
+        ([url, init]) => url === "/api/requests/42" && init?.method === "PATCH",
+      );
+      expect(patchCall).toBeDefined();
+      expect(JSON.parse(patchCall![1].body)).toMatchObject({ amount: 1750 });
+    });
   });
 });

@@ -32,29 +32,39 @@ export default function RequestDetail() {
 
   const requestId = Number(id);
 
-  const loadData = async () => {
+  useEffect(() => {
     if (Number.isNaN(requestId)) {
       setErrorMessage("Invalid request ID");
       setIsLoading(false);
       return;
     }
 
-    try {
-      const [reqData, histData] = await Promise.all([
-        fetchRequestById(requestId),
-        fetchRequestHistory(requestId),
-      ]);
-      setRequest(reqData);
-      setHistory(histData);
-    } catch (err: any) {
-      setErrorMessage(err.message || "Failed to load request details");
-    } finally {
-      setIsLoading(false);
-    }
-  };
+    let isMounted = true;
+    setIsLoading(true);
 
-  useEffect(() => {
-    loadData();
+    Promise.all([
+      fetchRequestById(requestId),
+      fetchRequestHistory(requestId),
+    ])
+      .then(([reqData, histData]) => {
+        if (!isMounted) return;
+        setRequest(reqData);
+        setHistory(histData);
+      })
+      .catch((err: any) => {
+        if (isMounted) {
+          setErrorMessage(err.message || "Failed to load request details");
+        }
+      })
+      .finally(() => {
+        if (isMounted) {
+          setIsLoading(false);
+        }
+      });
+
+    return () => {
+      isMounted = false;
+    };
   }, [requestId]);
 
   const handleReviewConfirm = async (reason: string) => {

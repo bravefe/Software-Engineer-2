@@ -126,20 +126,20 @@ export const loginRateLimiter = createRateLimiter({
 
 export const authRateLimiter = createRateLimiter({
   windowMs: 60 * 1000,
-  max: 120,
+  max: 1000,
   message: "Too many authentication requests. Please try again later.",
 });
 
 export const mutationRateLimiter = createRateLimiter({
   windowMs: 60 * 1000,
-  max: 180,
+  max: 1000,
   skip: (req) => req.method === "GET" || req.method === "HEAD" || req.method === "OPTIONS",
   message: "Too many write requests. Please try again later.",
 });
 
 export const apiRateLimiter = createRateLimiter({
   windowMs: 60 * 1000,
-  max: 300,
+  max: 3000,
   skip: (req) => req.path === "/health" || req.path === "/ready",
   message: "Too many requests. Please try again later.",
 });
