@@ -138,7 +138,7 @@ This document defines the complete feature inventory for the Macau678 Purchase A
 
 - **Feature ID:** `FEAT-10`
 - **Feature Name:** Multi-Criteria Request Filtering & Search
-- **Description:** Enhances request lists for both Requesters and Reviewers with real-time filtering by status (`DRAFT`, `PENDING_REVIEW`, `APPROVED`, `REJECTED`, `RETURNED`), submission date ranges (`startDate` to `endDate`), and keyword search over request title and number.
+- **Description:** Enhances request lists for both Requesters and Reviewers with real-time filtering by status (`DRAFT`, `PENDING_REVIEW`, `APPROVED`, `REJECTED`, `RETURNED`), viewer-local calendar date ranges (`startDate` to `endDate`), and keyword search over request title and number.
 - **Actor:** Both (Requester & Reviewer)
 - **Related Requirements:** FR-08, AC-12, NFR-02
 - **Priority:** Should Have

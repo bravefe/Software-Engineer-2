@@ -53,11 +53,16 @@ export interface RequestFilters {
   search?: string;
 }
 
+export function dateBoundary(value: string, nextDay = false): string {
+  const [year, month, day] = value.split("-").map(Number);
+  return new Date(year, month - 1, day + (nextDay ? 1 : 0)).toISOString();
+}
+
 export async function fetchRequests(filters?: RequestFilters): Promise<PurchaseRequest[]> {
   const params = new URLSearchParams();
   if (filters?.status) params.set("status", filters.status);
-  if (filters?.startDate) params.set("startDate", filters.startDate);
-  if (filters?.endDate) params.set("endDate", filters.endDate);
+  if (filters?.startDate) params.set("startDate", dateBoundary(filters.startDate));
+  if (filters?.endDate) params.set("endDate", dateBoundary(filters.endDate, true));
   if (filters?.search) params.set("search", filters.search);
 
   const queryString = params.toString();

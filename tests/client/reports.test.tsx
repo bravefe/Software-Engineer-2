@@ -19,7 +19,9 @@ describe("Reports page", () => {
 
   it("applies status and date filters to the list and summary and handles empty results", async () => {
     const mockFetch = vi.fn().mockImplementation(async (url: string) => {
-      const empty = url.includes("startDate=2099-01-01");
+      const empty = url.includes(
+        `startDate=${encodeURIComponent(new Date(2099, 0, 1).toISOString())}`,
+      );
       if (url.includes("/summary")) {
         return {
           ok: true,
@@ -95,11 +97,11 @@ describe("Reports page", () => {
       expect(screen.getByText("No matching purchase requests")).toBeTruthy();
     });
     expect(mockFetch).toHaveBeenCalledWith(
-      "/api/reports/summary?status=APPROVED&startDate=2099-01-01&endDate=2099-01-31",
+      `/api/reports/summary?status=APPROVED&startDate=${encodeURIComponent(new Date(2099, 0, 1).toISOString())}&endDate=${encodeURIComponent(new Date(2099, 1, 1).toISOString())}`,
       expect.anything(),
     );
     expect(mockFetch).toHaveBeenCalledWith(
-      "/api/reports/requests?status=APPROVED&startDate=2099-01-01&endDate=2099-01-31",
+      `/api/reports/requests?status=APPROVED&startDate=${encodeURIComponent(new Date(2099, 0, 1).toISOString())}&endDate=${encodeURIComponent(new Date(2099, 1, 1).toISOString())}`,
       expect.anything(),
     );
   });

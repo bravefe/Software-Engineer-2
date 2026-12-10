@@ -15,6 +15,7 @@ import {
   aggregateGroupedReportMetrics,
   aggregateReportMetrics,
 } from "../../server/src/utils/reports";
+import { parseDateFilter } from "../../server/src/utils/dateFilters";
 import {
   parsePositiveAmount,
   validateRequestText,
@@ -27,6 +28,24 @@ import {
 } from "../../server/src/utils/workflow";
 
 describe("Unit tests", () => {
+  describe("date filter boundaries", () => {
+    it("keeps date-only end dates inclusive by converting them to the next UTC day", () => {
+      expect(parseDateFilter("2026-01-29", true)?.toISOString()).toBe(
+        "2026-01-30T00:00:00.000Z",
+      );
+    });
+
+    it("preserves exact timestamp boundaries and rejects invalid dates", () => {
+      expect(parseDateFilter("2026-01-28T17:00:00.000Z")?.toISOString()).toBe(
+        "2026-01-28T17:00:00.000Z",
+      );
+      expect(parseDateFilter("2026-01-29T17:00:00.000Z", true)?.toISOString()).toBe(
+        "2026-01-29T17:00:00.000Z",
+      );
+      expect(parseDateFilter("2026-02-29")).toBeNull();
+    });
+  });
+
   describe("TEST-UNIT-01: password hashing and salt verification", () => {
     it("hashes password with bcrypt salt and verifies valid passwords", async () => {
       const plaintext = "Macau678SecurePass!";
