@@ -2,6 +2,7 @@ import { Router } from "express";
 import { requireAuth, requireRole } from "../middleware/auth";
 import { prisma } from "../prisma";
 import { parsePositiveAmount, validateRequestText, validateRequestTitle } from "../utils/requestValidation";
+import { parseDateFilter } from "../utils/dateFilters";
 import { isValidTransition } from "../utils/workflow";
 
 const router = Router();
@@ -74,33 +75,21 @@ router.get("/", async (req, res): Promise<void> => {
   }
 
   // Validate date filters if provided
-  let parsedStartDate: Date | undefined;
-  let parsedEndDate: Date | undefined;
-
-  if (startDate) {
-    parsedStartDate = new Date(startDate);
-    if (Number.isNaN(parsedStartDate.getTime())) {
-      res.status(400).json({
-        error: "Invalid startDate format. Use ISO date format (YYYY-MM-DD).",
-        code: "VALIDATION_ERROR",
-      });
-      return;
-    }
-    // Set to start of day UTC
-    parsedStartDate.setUTCHours(0, 0, 0, 0);
+  const parsedStartDate = parseDateFilter(startDate);
+  const parsedEndDate = parseDateFilter(endDate, true);
+  if (parsedStartDate === null) {
+    res.status(400).json({
+      error: "Invalid startDate format. Use YYYY-MM-DD or an ISO timestamp.",
+      code: "VALIDATION_ERROR",
+    });
+    return;
   }
-
-  if (endDate) {
-    parsedEndDate = new Date(endDate);
-    if (Number.isNaN(parsedEndDate.getTime())) {
-      res.status(400).json({
-        error: "Invalid endDate format. Use ISO date format (YYYY-MM-DD).",
-        code: "VALIDATION_ERROR",
-      });
-      return;
-    }
-    // Set to end of day UTC
-    parsedEndDate.setUTCHours(23, 59, 59, 999);
+  if (parsedEndDate === null) {
+    res.status(400).json({
+      error: "Invalid endDate format. Use YYYY-MM-DD or an ISO timestamp.",
+      code: "VALIDATION_ERROR",
+    });
+    return;
   }
 
   // Validate date range: startDate must not be after endDate
@@ -136,7 +125,7 @@ router.get("/", async (req, res): Promise<void> => {
     if (parsedStartDate || parsedEndDate) {
       const dateFilter: Record<string, Date> = {};
       if (parsedStartDate) dateFilter.gte = parsedStartDate;
-      if (parsedEndDate) dateFilter.lte = parsedEndDate;
+      if (parsedEndDate) dateFilter.lt = parsedEndDate;
       whereClause.createdAt = dateFilter;
     }
 

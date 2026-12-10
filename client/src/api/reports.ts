@@ -1,4 +1,4 @@
-import type { PurchaseRequest, RequestFilters } from "./requests";
+import { dateBoundary, type PurchaseRequest, type RequestFilters } from "./requests";
 
 export const REPORT_STATUSES = [
   { value: "DRAFT", label: "Draft" },
@@ -38,8 +38,8 @@ export function createEmptyReportSummary(): ReportSummary {
 function buildQuery(filters?: RequestFilters): string {
   const params = new URLSearchParams();
   if (filters?.status) params.set("status", filters.status);
-  if (filters?.startDate) params.set("startDate", filters.startDate);
-  if (filters?.endDate) params.set("endDate", filters.endDate);
+  if (filters?.startDate) params.set("startDate", dateBoundary(filters.startDate));
+  if (filters?.endDate) params.set("endDate", dateBoundary(filters.endDate, true));
   const query = params.toString();
   return query ? `?${query}` : "";
 }

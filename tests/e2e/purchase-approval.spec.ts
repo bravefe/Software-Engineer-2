@@ -542,6 +542,7 @@ async function tabletSignIn(
 async function tabletSignOut(page: Page) {
   await openTabletMenu(page);
   await page.getByRole("button", { name: "Sign Out" }).click();
+  await expect(page).toHaveURL(/\/login$/);
   await openTabletMenu(page);
   await expect(page.getByRole("link", { name: "Sign In" })).toBeVisible();
 }

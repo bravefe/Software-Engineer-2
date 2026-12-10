@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import RequesterDashboard from "../../client/src/pages/RequesterDashboard";
 import ReviewerQueue from "../../client/src/pages/ReviewerQueue";
+import { dateBoundary } from "../../client/src/api/requests";
 
 describe("Frontend component tests: Request Filtering & Search (FEAT-10)", () => {
   beforeEach(() => {
@@ -16,6 +17,11 @@ describe("Frontend component tests: Request Filtering & Search (FEAT-10)", () =>
   afterEach(() => {
     cleanup();
     vi.restoreAllMocks();
+  });
+
+  it("converts selected dates to local-day UTC boundaries", () => {
+    expect(dateBoundary("2026-01-29")).toBe(new Date(2026, 0, 29).toISOString());
+    expect(dateBoundary("2026-01-29", true)).toBe(new Date(2026, 0, 30).toISOString());
   });
 
   describe("RequesterDashboard filtering controls", () => {
@@ -84,7 +90,9 @@ describe("Frontend component tests: Request Filtering & Search (FEAT-10)", () =>
 
       await waitFor(() => {
         expect(mockFetch).toHaveBeenCalledWith(
-          expect.stringContaining("/api/requests?status=APPROVED&startDate=2026-01-01&endDate=2026-01-31&search=Office"),
+          expect.stringContaining(
+            `/api/requests?status=APPROVED&startDate=${encodeURIComponent(new Date(2026, 0, 1).toISOString())}&endDate=${encodeURIComponent(new Date(2026, 1, 1).toISOString())}&search=Office`,
+          ),
           expect.anything(),
         );
       });

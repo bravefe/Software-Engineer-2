@@ -364,6 +364,7 @@ graph TD
 - `GET /api/requests`: List requests for the logged-in user:
   - For `REQUESTER`: Returns own requests (`requesterId === currentUser.id`) (FR-03, AC-03).
   - For `REVIEWER`: Returns non-`DRAFT` requests assigned to current reviewer (`reviewerId === currentUser.id`) (FR-03, BR-04, AC-04).
+  - Optional `startDate` and `endDate` filters accept inclusive UTC calendar dates (`YYYY-MM-DD`) or exact UTC ISO timestamp boundaries. The client sends boundaries for the viewer's selected local calendar days.
 - `GET /api/requests/:id`: Retrieve detailed purchase request by ID, verifying ownership/assignment and denying Reviewer access to every `DRAFT`, including directly addressed requests (FR-03, BR-09, AC-10).
 - `PATCH /api/requests/:id`: Update request details only when the authenticated user owns the request and its status is `DRAFT`, `PENDING_REVIEW`, or `RETURNED`. Draft edits preserve draft status; pending edits preserve status and are recorded in participant-visible history; returned edits continue to follow the existing resubmission workflow (FR-05, BR-06, AC-07, AC-13).
 - `POST /api/requests/:id/withdraw`: Withdraw an owned request only while `PENDING_REVIEW`; record a `WITHDRAWN` history event and prevent subsequent review or edits (FR-05, AD-10, AC-13).
@@ -373,8 +374,8 @@ graph TD
 
 #### Reporting (`/api/reports`)
 
-- `GET /api/reports/summary`: Reviewer-only summary of requests assigned to the authenticated reviewer, returning `totalCount`, counts for every status in `statusCounts`, exact two-decimal amount subtotals in `statusAmounts`, and an exact two-decimal `totalAmount`. Accepts optional `status`, `startDate`, and `endDate` filters; summary values reflect the filtered results (FR-08, AC-12).
-- `GET /api/reports/requests`: Reviewer-only list of requests assigned to the authenticated reviewer, filtered by optional `status`, `startDate`, and `endDate` (`YYYY-MM-DD`, inclusive) parameters (FR-08, AC-12). Authorization scope is always applied alongside filters.
+- `GET /api/reports/summary`: Reviewer-only summary of requests assigned to the authenticated reviewer, returning `totalCount`, counts for every status in `statusCounts`, exact two-decimal amount subtotals in `statusAmounts`, and an exact two-decimal `totalAmount`. Accepts optional `status`, `startDate`, and `endDate` filters; date-only values are inclusive UTC calendar dates, while ISO timestamps provide exact boundaries. The client sends boundaries for the viewer's selected local calendar days. Summary values reflect the filtered results (FR-08, AC-12).
+- `GET /api/reports/requests`: Reviewer-only list of requests assigned to the authenticated reviewer, filtered by optional `status`, `startDate`, and `endDate` (`YYYY-MM-DD` inclusive UTC dates or exact UTC ISO timestamp boundaries) parameters (FR-08, AC-12). Authorization scope is always applied alongside filters.
 
 ### 5.3 Request and Response Structure
 

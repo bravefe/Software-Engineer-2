@@ -2,21 +2,12 @@ import { PurchaseRequestStatus, Prisma } from "@prisma/client";
 import { Router } from "express";
 import { requireAuth, requireRole } from "../middleware/auth";
 import { prisma } from "../prisma";
+import { parseDateFilter } from "../utils/dateFilters";
 import { aggregateGroupedReportMetrics, reportStatuses } from "../utils/reports";
 
 const router = Router();
 
 router.use(requireAuth, requireRole(["REVIEWER"]));
-
-function parseDate(value: unknown, endOfDay = false): Date | undefined | null {
-  if (value === undefined) return undefined;
-  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
-
-  const date = new Date(`${value}T00:00:00.000Z`);
-  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) return null;
-  if (endOfDay) date.setUTCHours(23, 59, 59, 999);
-  return date;
-}
 
 function buildReportWhere(
   filters: { status?: unknown; startDate?: unknown; endDate?: unknown },
@@ -33,13 +24,13 @@ function buildReportWhere(
     status = filters.status as PurchaseRequestStatus;
   }
 
-  const startDate = parseDate(filters.startDate);
+  const startDate = parseDateFilter(filters.startDate);
   if (startDate === null) {
-    return { error: "Invalid startDate format. Use ISO date format (YYYY-MM-DD)." };
+    return { error: "Invalid startDate format. Use YYYY-MM-DD or an ISO timestamp." };
   }
-  const endDate = parseDate(filters.endDate, true);
+  const endDate = parseDateFilter(filters.endDate, true);
   if (endDate === null) {
-    return { error: "Invalid endDate format. Use ISO date format (YYYY-MM-DD)." };
+    return { error: "Invalid endDate format. Use YYYY-MM-DD or an ISO timestamp." };
   }
   if (startDate && endDate && startDate > endDate) {
     return { error: "startDate must not be after endDate." };
@@ -59,7 +50,7 @@ function buildReportWhere(
       reviewerId,
       ...statusScope,
       ...(startDate || endDate
-        ? { createdAt: { ...(startDate ? { gte: startDate } : {}), ...(endDate ? { lte: endDate } : {}) } }
+        ? { createdAt: { ...(startDate ? { gte: startDate } : {}), ...(endDate ? { lt: endDate } : {}) } }
         : {}),
     },
   };
