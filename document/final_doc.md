@@ -13,20 +13,22 @@
 
 ## 1. Submission Identity
 
-| Item | Value |
-|---|---|
-| Team members | Patcharak Paipatcharakun (ID `67070503417`) and Punnawich S. (ID `67070503434`) |
-| Project | Macau678 Purchase Approval System |
-| Repository | [https://github.com/bravefe/Software-Engineer-2](https://github.com/bravefe/Software-Engineer-2) |
-| Current main commit | `050a5d5f` (`Merge pull request #80 from bravefe/fix/date-filter-fix`) |
-| Current package version | `1.0.1` |
-| Accepted Sprint 1 baseline | Tag `v0.2.3`, commit `71080afe5302c4152e4895528f0a43665147ee4e` |
-| Accepted Sprint 2 baseline | Tag `v0.3.0`, commit `a9d0a832e6f9a5008b9c76a6c2df28a8ba8d1142` |
-| Production service | [macau678-purchase-approval](https://macau678-purchase-approval-1084101367777.asia-southeast1.run.app/) |
-| Sprint 1 Cloud Run revision | `macau678-migrate-rcqwd` |
-| Sprint 1 release identity | Version `1.0.0`, main release |
-| Patch Cloud Run revision | `macau678-migrate-9ccn4` |
-| Patch release identity | Version `1.0.1` |
+| Item                                | Value                                                                                                   |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Team members                        | Patcharak Paipatcharakun (ID `67070503417`) and Punnawich S. (ID `67070503434`)                         |
+| Project                             | Macau678 Purchase Approval System                                                                       |
+| Repository                          | [https://github.com/bravefe/Software-Engineer-2](https://github.com/bravefe/Software-Engineer-2)        |
+| Current workspace commit            | `15c8835` (confirm full SHA and immutable submitted tag at PDF freeze)                                  |
+| Sprint 3 integrated release         | `1.0.0`                                                                                                 |
+| Sprint 3 bug-fix patch              | `1.0.1`                                                                                                 |
+| Assessed immutable tag/commit       | **TODO: record tag and full SHA at submission freeze**                                                  |
+| Accepted Sprint 1 baseline          | Tag `v0.2.3`, commit `71080afe5302c4152e4895528f0a43665147ee4e`                                         |
+| Accepted Sprint 2 baseline          | Tag `v0.3.0`, commit `a9d0a832e6f9a5008b9c76a6c2df28a8ba8d1142`                                         |
+| Production service                  | [macau678-purchase-approval](https://macau678-purchase-approval-1084101367777.asia-southeast1.run.app/) |
+| Sprint 3 release Cloud Run revision | `macau678-migrate-rcqwd`                                                                                |
+| Sprint 3 release identity           | Version `1.0.0`, integrated Sprint 3 release                                                            |
+| Sprint 3 bug-fix Cloud Run revision | `macau678-migrate-9ccn4`                                                                                |
+| Sprint 3 bug-fix release identity   | Version `1.0.1`, date-filter boundary patch                                                             |
 
 ---
 
@@ -34,27 +36,17 @@
 
 **YouTube demonstration link:** [PASTE YOUR YOUTUBE LINK HERE]
 
-**Video limit:** Maximum 10 minutes.
-
-Before submission, replace the placeholder above and confirm that the video is public or available to the course instructor. The recommended structure is:
-
-1. Sprint 1 continuity journey.
-2. Sprint 2 filtering/reporting journey.
-3. Sprint 3 security, performance, desktop/tablet, and release evidence.
-4. Ownership, assignment, and forbidden-action demonstrations.
-5. Deployment and final release summary.
-
 ---
 
 ## 3. Document Navigation
 
-| Submission part | Section | Evidence |
-|---|---|---|
-| A | Sprint 1 continuity and change status | Sprint 1 baseline tag/commit, UAT defects, Lab 7 maintenance |
-| B | Sprint 2 contracts and working increment | FEAT-10, FEAT-11, FEAT-12; filtering, reports, validation |
-| C | Sprint 3 contracts and working progress | FEAT-13, FEAT-14; hardening, E2E, Docker, GCP release |
-| D | Updated requirements and traceability | SRS, feature inventory, SDS, STS, RTM |
-| E | Integrated release candidate | Test/build/release/deployment evidence and completion plan |
+| Submission part | Section                                  | Evidence / final PDF pages                                                               |
+| --------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------- |
+| A               | Sprint 1 continuity and change status    | Sprint 1 baseline tag/commit, UAT defects, Lab 7 maintenance; add final PDF page numbers |
+| B               | Sprint 2 contracts and working increment | FEAT-10, FEAT-11, FEAT-12; filtering, reports, validation                                |
+| C               | Sprint 3 contracts and working progress  | FEAT-13, FEAT-14; hardening, E2E, Docker, GCP release                                    |
+| D               | Updated requirements and traceability    | SRS, feature inventory, SDS, STS, RTM                                                    |
+| E               | Integrated release candidate             | Test/build/release/deployment evidence and completion plan                               |
 
 ---
 
@@ -66,8 +58,6 @@ The original critical slice is based on the accepted Sprint 1 release:
 
 - Tag: `v0.2.3`
 - Commit: `71080afe5302c4152e4895528f0a43665147ee4e`
-- Cloud Run revision: `macau678-migrate-rcqwd`
-- Release: `1.0.0` main release
 - Original feature coverage: authentication, role-based access, request creation, reviewer assignment, approval/rejection/return, history, persistence, and record ownership
 
 The original Sprint 1 journey remains part of the final regression:
@@ -83,11 +73,11 @@ The original Sprint 1 journey remains part of the final regression:
 
 The team closed the three known Lab 6 UAT defects:
 
-| ID | Finding | Disposition |
-|---|---|---|
+| ID   | Finding                                               | Disposition           |
+| ---- | ----------------------------------------------------- | --------------------- |
 | F-01 | Draft privacy breach or incorrect reviewer visibility | Resolved and retested |
-| F-02 | Audit timeline visibility or resubmission note issue | Resolved and retested |
-| F-03 | UAT label/specification mismatch | Corrected |
+| F-02 | Audit timeline visibility or resubmission note issue  | Resolved and retested |
+| F-03 | UAT label/specification mismatch                      | Corrected             |
 
 The controlled Lab 7 maintenance change added these approved revisions:
 
@@ -107,11 +97,11 @@ The current SRS records AD-10 and revised FR-05, BR-06, BR-07, and AC-13. The re
 
 ## B1. Sprint 2 feature completion
 
-| Feature | Requirement coverage | Implemented capability | Verification |
-|---|---|---|---|
-| FEAT-10 - Multi-Criteria Filtering | FR-08, AC-12, NFR-02 | Status, viewer-local date range, and keyword filtering | TEST-INT-09 and TEST-E2E-04 |
-| FEAT-11 - Status and Financial Reporting | FR-08, AC-12 | Status counts, breakdown, financial totals, and summaries | TEST-UNIT-06, TEST-INT-10, TEST-E2E-04 |
-| FEAT-12 - Enhanced Validation | FR-02, FR-04, NFR-02, NFR-04 | Title/description/justification limits, positive currency amounts, field-level errors | TEST-UNIT-05, TEST-COMP-02, TEST-COMP-03 |
+| Feature                                  | Requirement coverage         | Implemented capability                                                                | Verification                             |
+| ---------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------- | ---------------------------------------- |
+| FEAT-10 - Multi-Criteria Filtering       | FR-08, AC-12, NFR-02         | Status, viewer-local date range, and keyword filtering                                | TEST-INT-09 and TEST-E2E-04              |
+| FEAT-11 - Status and Financial Reporting | FR-08, AC-12                 | Status counts, breakdown, financial totals, and summaries                             | TEST-UNIT-06, TEST-INT-10, TEST-E2E-04   |
+| FEAT-12 - Enhanced Validation            | FR-02, FR-04, NFR-02, NFR-04 | Title/description/justification limits, positive currency amounts, field-level errors | TEST-UNIT-05, TEST-COMP-02, TEST-COMP-03 |
 
 The Sprint 2 release baseline is tag `v0.3.0`, commit `a9d0a832e6f9a5008b9c76a6c2df28a8ba8d1142`, merged 29 November 2026.
 
@@ -157,10 +147,10 @@ Sprint 2 is included in the final 127-test Vitest regression and the 7-test Play
 
 ## C1. Sprint 3 feature contracts
 
-| Feature | Contract summary | Status |
-|---|---|---|
-| FEAT-13 - Performance and Security Hardening | Security headers, cookie policy, rate limiting, safe errors, database indexes, and sub-3-second API operations | Implemented and tested |
-| FEAT-14 - E2E and Release Packaging | Desktop/tablet Playwright journeys, Docker packaging, migration/deploy process, release candidate | Implemented and verified |
+| Feature                                      | Contract summary                                                                                               | Status                   |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| FEAT-13 - Performance and Security Hardening | Security headers, cookie policy, rate limiting, safe errors, database indexes, and sub-3-second API operations | Implemented and tested   |
+| FEAT-14 - E2E and Release Packaging          | Desktop/tablet Playwright journeys, Docker packaging, migration/deploy process, release candidate              | Implemented and verified |
 
 ## C2. FEAT-13 security and performance
 
@@ -202,12 +192,13 @@ The packaging implementation includes:
 
 ## C4. Remaining work
 
-| Item | Remaining action | Owner | Target |
-|---|---|---|---|
-| Final YouTube demonstration | Record a single coherent demo and paste the public link above | Team | Before final submission |
-| Live patch verification | Confirm live smoke test and persistence against Cloud Run revision `macau678-migrate-9ccn4` | Team | Before final submission |
-| Production release evidence | Reconcile submitted commit/tag with the live Cloud Run revision | Team | Before final submission |
-| Optional vulnerability advisories | Independently review 10 npm audit findings recorded in the 1.0.0 release evidence | Maintainer | Post-release / before publication if required |
+| Item                                                                      | Remaining action                                                                                                                                                           | Owner                    | Dependency                                          | Target      |
+| ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | --------------------------------------------------- | ----------- |
+| Final demonstration and program screenshots (AC-12, AC-13; FEAT-10/11/13) | Capture two Sprint 2 workflows, one Sprint 3 rule, persistence retrieval, and forbidden API action; add captions, roles, steps, expected/actual result, and tested version | Patcharak Paipatcharakun | Deployed 1.0.1 available; synthetic accounts seeded | 13 Dec 2026 |
+| Live patch verification (FEAT-13/14)                                      | Record health/readiness, login, persisted request, same-day date-filter, and denied-access results on revision `macau678-migrate-9ccn4`                                    | Punnawich S.             | Cloud Run access and safe test account              | 13 Dec 2026 |
+| Immutable release identity and deployment reconciliation (FEAT-14)        | Record full commit SHA, immutable tag, main branch, CI result, and matching deployed revision                                                                              | Punnawich S.             | Final 1.0.1 verification complete                   | 13 Dec 2026 |
+| Self-contained PDF evidence package                                       | Embed full SRS, feature inventory, system-level SDS, STS, RTM, two test excerpts, TDD red/green, two Issue/PR chains, CI/build output, and page references                 | Patcharak Paipatcharakun | Evidence above and source docs frozen               | 13 Dec 2026 |
+| npm audit findings (3 moderate, 7 high per 1.0.0 record)                  | Review applicability and document remediation or accepted disposition before public release                                                                                | Punnawich S.             | Dependency audit and current lockfile               | 13 Dec 2026 |
 
 ---
 
@@ -215,26 +206,26 @@ The packaging implementation includes:
 
 ## D1. Complete requirement status
 
-| Requirement group | Count | Status |
-|---|---:|---|
-| Functional requirements FR-01 to FR-08 | 8 | Mapped and passed |
-| Business rules BR-01 to BR-10 | 10 | Mapped and passed |
-| Non-functional requirements NFR-01 to NFR-05 | 5 | Mapped and verified |
-| Acceptance criteria AC-01 to AC-13 | 13 | Mapped and verified |
+| Requirement group                            | Count | Status              |
+| -------------------------------------------- | ----: | ------------------- |
+| Functional requirements FR-01 to FR-08       |     8 | Mapped and passed   |
+| Business rules BR-01 to BR-10                |    10 | Mapped and passed   |
+| Non-functional requirements NFR-01 to NFR-05 |     5 | Mapped and verified |
+| Acceptance criteria AC-01 to AC-13           |    13 | Mapped and verified |
 
 ## D2. Sprint 3 requirement mapping
 
-| Requirement | Feature | Sprint | Test/evidence | Result |
-|---|---|---|---|---|
-| NFR-01 Security | FEAT-01, FEAT-02, FEAT-13 | 1 and 3 | TEST-UNIT-01, TEST-UNIT-07, TEST-INT-11, TEST-E2E-03 | PASSED |
-| NFR-02 Usability | FEAT-05, FEAT-06, FEAT-12, FEAT-14 | 2 and 3 | TEST-COMP, TEST-E2E-04, TEST-E2E-05 | PASSED |
-| NFR-03 Performance | FEAT-13 | 3 | TEST-INT-12 | PASSED |
-| NFR-04 Reliability | FEAT-07, FEAT-09, FEAT-13 | 1 and 3 | TEST-INT-06, TEST-INT-07, TEST-INT-08, TEST-E2E | PASSED |
-| NFR-05 Maintainability | FEAT-13, FEAT-14 | 3 | Vitest and Playwright full suites; Docker build | PASSED |
+| Requirement            | Feature                            | Sprint  | Test/evidence                                        | Result |
+| ---------------------- | ---------------------------------- | ------- | ---------------------------------------------------- | ------ |
+| NFR-01 Security        | FEAT-01, FEAT-02, FEAT-13          | 1 and 3 | TEST-UNIT-01, TEST-UNIT-07, TEST-INT-11, TEST-E2E-03 | PASSED |
+| NFR-02 Usability       | FEAT-05, FEAT-06, FEAT-12, FEAT-14 | 2 and 3 | TEST-COMP, TEST-E2E-04, TEST-E2E-05                  | PASSED |
+| NFR-03 Performance     | FEAT-13                            | 3       | TEST-INT-12                                          | PASSED |
+| NFR-04 Reliability     | FEAT-07, FEAT-09, FEAT-13          | 1 and 3 | TEST-INT-06, TEST-INT-07, TEST-INT-08, TEST-E2E      | PASSED |
+| NFR-05 Maintainability | FEAT-13, FEAT-14                   | 3       | Vitest and Playwright full suites; Docker build      | PASSED |
 
 ## D3. Source documents
 
-The final baseline is maintained across:
+The final baseline is maintained across the source documents below. **For the assessed PDF, include their complete contents as appendices; links alone do not satisfy the assignment.**
 
 - [SRS](srs.md)
 - [Feature Inventory](feature.md)
@@ -251,7 +242,7 @@ The final baseline is maintained across:
 
 ## E1. Release versions
 
-### Release 1.0.0 - Sprint 1/main baseline
+### Release 1.0.0 - Sprint 3 integrated release
 
 - Release branch: `release/final-e2e-verification`
 - Verification date: 9 December 2026
@@ -259,7 +250,7 @@ The final baseline is maintained across:
 - Cloud Run revision: `macau678-migrate-rcqwd`
 - Status: verified in the release record
 
-### Release 1.0.1 - Patch
+### Release 1.0.1 - Sprint 3 bug-fix patch
 
 - Root package version: `1.0.1`
 - Patch: viewer-local calendar date filters and same-day boundaries
@@ -269,17 +260,17 @@ The final baseline is maintained across:
 
 ## E2. Automated regression evidence
 
-| Check | Result |
-|---|---|
-| Unit, integration, and component suite (`npm test`) | Passed: 127 tests |
-| Playwright regression (`npm run test:e2e`) | Passed: 7 tests |
-| Desktop/tablet viewport coverage | Passed |
-| TEST-E2E-01 through TEST-E2E-06 | Covered and passed in the release regression |
-| Production Docker image | Built successfully |
-| Docker Compose configuration | Valid |
-| Local production-image smoke test | `/api/health`, `/api/ready`, and `/` passed |
-| Deployment smoke-test unit suite | Passed: 5 tests |
-| Offline deploy/release script stub suites | Passed |
+| Check                                               | Result                                       |
+| --------------------------------------------------- | -------------------------------------------- |
+| Unit, integration, and component suite (`npm test`) | Passed: 127 tests                            |
+| Playwright regression (`npm run test:e2e`)          | Passed: 7 tests                              |
+| Desktop/tablet viewport coverage                    | Passed                                       |
+| TEST-E2E-01 through TEST-E2E-06                     | Covered and passed in the release regression |
+| Production Docker image                             | Built successfully                           |
+| Docker Compose configuration                        | Valid                                        |
+| Local production-image smoke test                   | `/api/health`, `/api/ready`, and `/` passed  |
+| Deployment smoke-test unit suite                    | Passed: 5 tests                              |
+| Offline deploy/release script stub suites           | Passed                                       |
 
 Commands:
 
@@ -300,8 +291,8 @@ docker compose config -q
 The team provided the GCP Cloud Run service URL and the revision identities:
 
 - Production URL: [https://macau678-purchase-approval-1084101367777.asia-southeast1.run.app/](https://macau678-purchase-approval-1084101367777.asia-southeast1.run.app/)
-- Sprint 1/main revision: `macau678-migrate-rcqwd`
-- 1.0.1 patch revision: `macau678-migrate-9ccn4`
+- Sprint 3 integrated release 1.0.0 revision: `macau678-migrate-rcqwd`
+- Sprint 3 bug-fix patch 1.0.1 revision: `macau678-migrate-9ccn4`
 
 Before final submission, verify that the service URL serves the 1.0.1 revision and confirm:
 
@@ -314,11 +305,11 @@ Before final submission, verify that the service URL serves the 1.0.1 revision a
 
 ## E4. Readiness decision
 
-**Current status: READY with final evidence confirmation**
+**Current status: NOT READY FOR PDF SUBMISSION until the evidence and packaging gaps below are closed.**
 
-The implemented product, automated regression, Docker build, 1.0.0 release record, and 1.0.1 patch record are complete. The final submission is ready if the team adds the YouTube link, confirms the live 1.0.1 Cloud Run revision, and records the final immutable commit/tag used for submission.
+The source document records implementation and local regression results, but the required assessed evidence is not yet assembled here. Before submission, embed the evidence and complete documents listed below, add page-based navigation, record the immutable submitted tag/full commit, add the demonstration link, and verify the live 1.0.1 revision. Release 1.0.0 is the Sprint 3 integrated release; 1.0.1 is a small Sprint 3 date-filter bug-fix patch based on it.
 
-Any unresolved item must be disclosed rather than marked complete.
+Any unresolved item must be disclosed rather than marked complete. Remaining submission work: (1) capture captioned program evidence for two Sprint 2 features and one Sprint 3 rule, including saved-data retrieval and a forbidden backend/API action; (2) embed two short executed test excerpts, TDD red/green evidence, readable build/test/CI output with pass/fail/skip counts, and two reviewed Issue/PR chains; (3) include the complete SRS, feature inventory, system-level SDS, STS, and RTM with coverage gaps; (4) add exact feature/AC IDs, dependency, next action, named owner, and 13 December completion date for each open item; and (5) produce the single self-contained PDF with final page references.
 
 ---
 
@@ -391,12 +382,12 @@ Do not place real passwords, tokens, database credentials, or production secrets
 
 ## 8. Known Defects and Technical Debt
 
-| Item | Impact | Disposition |
-|---|---|---|
-| No live 1.0.1 smoke evidence recorded in repository | Patch deployment confidence remains to be confirmed | Record actual Cloud Run smoke test before submission |
-| npm audit advisories from 1.0.0 build | 10 findings: 3 moderate and 7 high | Independently review and remediate before public production release |
-| React Router future flags | Console warnings | Low priority; add future flags before Router upgrade |
-| Single-reviewer workflow | Baseline architectural constraint | Retained for current scope |
+| Item                                                | Impact                                              | Disposition                                                         |
+| --------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------- |
+| No live 1.0.1 smoke evidence recorded in repository | Patch deployment confidence remains to be confirmed | Record actual Cloud Run smoke test before submission                |
+| npm audit advisories from 1.0.0 build               | 10 findings: 3 moderate and 7 high                  | Independently review and remediate before public production release |
+| React Router future flags                           | Console warnings                                    | Low priority; add future flags before Router upgrade                |
+| Single-reviewer workflow                            | Baseline architectural constraint                   | Retained for current scope                                          |
 
 ---
 
