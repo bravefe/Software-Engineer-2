@@ -15,13 +15,13 @@
 
 | Item                                | Value                                                                                                   |
 | ----------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Team members                        | Patcharak Paipatcharakun (ID `67070503417`) and Punnawich S. (ID `67070503434`)                         |
+| Team members                        | Patcharak Paipatcharakun (ID `67070503427`) and Punnawich S. (ID `67070503425`)                         |
 | Project                             | Macau678 Purchase Approval System                                                                       |
 | Repository                          | [https://github.com/bravefe/Software-Engineer-2](https://github.com/bravefe/Software-Engineer-2)        |
-| Current workspace commit            | `15c8835` (confirm full SHA and immutable submitted tag at PDF freeze)                                  |
-| Sprint 3 integrated release         | `1.0.0`                                                                                                 |
-| Sprint 3 bug-fix patch              | `1.0.1`                                                                                                 |
-| Assessed immutable tag/commit       | **TODO: record tag and full SHA at submission freeze**                                                  |
+| Current assessed release tag         | `v1.0.1`                                                                                                 |
+| Sprint 3 integrated release         | `1.0.0` — tag `v1.0.0`, commit `3ffe0003af91bc816bb6e5b296e99110d6f21ae4`                         |
+| Sprint 3 bug-fix patch              | `1.0.1` — tag `v1.0.1`, commit `050a8a5483a53a1295f2325ffad862f93b3b3053`                         |
+| Assessed immutable tag/commit       | `v1.0.1` / `050a8a5483a53a1295f2325ffad862f93b3b3053` (confirm this is the submitted main commit) |
 | Accepted Sprint 1 baseline          | Tag `v0.2.3`, commit `71080afe5302c4152e4895528f0a43665147ee4e`                                         |
 | Accepted Sprint 2 baseline          | Tag `v0.3.0`, commit `a9d0a832e6f9a5008b9c76a6c2df28a8ba8d1142`                                         |
 | Production service                  | [macau678-purchase-approval](https://macau678-purchase-approval-1084101367777.asia-southeast1.run.app/) |
@@ -247,12 +247,16 @@ The final baseline is maintained across the source documents below. **For the as
 - Release branch: `release/final-e2e-verification`
 - Verification date: 9 December 2026
 - Root package version: `1.0.0`
+- Git tag: `v1.0.0`
+- Tagged commit: `3ffe0003af91bc816bb6e5b296e99110d6f21ae4`
 - Cloud Run revision: `macau678-migrate-rcqwd`
 - Status: verified in the release record
 
 ### Release 1.0.1 - Sprint 3 bug-fix patch
 
 - Root package version: `1.0.1`
+- Git tag: `v1.0.1`
+- Tagged commit: `050a8a5483a53a1295f2325ffad862f93b3b3053`
 - Patch: viewer-local calendar date filters and same-day boundaries
 - Focused client/server verification: 26 tests passed
 - Cloud Run revision: `macau678-migrate-9ccn4`
@@ -307,7 +311,7 @@ Before final submission, verify that the service URL serves the 1.0.1 revision a
 
 **Current status: NOT READY FOR PDF SUBMISSION until the evidence and packaging gaps below are closed.**
 
-The source document records implementation and local regression results, but the required assessed evidence is not yet assembled here. Before submission, embed the evidence and complete documents listed below, add page-based navigation, record the immutable submitted tag/full commit, add the demonstration link, and verify the live 1.0.1 revision. Release 1.0.0 is the Sprint 3 integrated release; 1.0.1 is a small Sprint 3 date-filter bug-fix patch based on it.
+The source document records implementation and local regression results, but the required assessed evidence is not yet assembled here. Before submission, embed the evidence and complete documents listed below, add page-based navigation, confirm that immutable tag `v1.0.1` and full commit `050a8a5483a53a1295f2325ffad862f93b3b3053` are the submitted `main` commit, add the demonstration link, and verify the live 1.0.1 revision. Release 1.0.0 is the Sprint 3 integrated release; 1.0.1 is a small Sprint 3 date-filter bug-fix patch based on it.
 
 Any unresolved item must be disclosed rather than marked complete. Remaining submission work: (1) capture captioned program evidence for two Sprint 2 features and one Sprint 3 rule, including saved-data retrieval and a forbidden backend/API action; (2) embed two short executed test excerpts, TDD red/green evidence, readable build/test/CI output with pass/fail/skip counts, and two reviewed Issue/PR chains; (3) include the complete SRS, feature inventory, system-level SDS, STS, and RTM with coverage gaps; (4) add exact feature/AC IDs, dependency, next action, named owner, and 13 December completion date for each open item; and (5) produce the single self-contained PDF with final page references.
 

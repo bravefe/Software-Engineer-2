@@ -1,6 +1,8 @@
 # Release 1.0.0
 
 **Release branch:** `release/final-e2e-verification`  
+**Git tag:** `v1.0.0`  
+**Tagged commit:** `3ffe0003af91bc816bb6e5b296e99110d6f21ae4`  
 **Verification date:** 2026-12-09
 
 ## Verification
