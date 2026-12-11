@@ -54,7 +54,7 @@ The assessed product is the deployed `v1.0.1` release. The status below summariz
 | Status and financial reporting | 2 | FR-08, AC-12 | Status counts and monetary summaries using database aggregation | Implemented; TEST-UNIT-06, TEST-INT-10, TEST-E2E-04. |
 | Enhanced input validation | 2 | FR-02, FR-04, NFR-02, NFR-04 | Bounded title/text/amount fields and structured validation feedback | Implemented; TEST-UNIT-05, TEST-COMP-02/03. |
 | Performance and security hardening | 3 | NFR-01, NFR-03 | Security headers, cookie policy, rate limits, sanitized errors, indexes, latency target | PASS: TEST-UNIT-07 and TEST-INT-11/12 passed in the current suite. |
-| End-to-end verification and release packaging | 3 | NFR-01–NFR-05; AC-01–AC-12 | Playwright journeys, Docker packaging, migrations, deployment scripts and smoke checks | PASS: production build, 130 Vitest tests and 7 Playwright tests passed. Docker image smoke was not run because the Docker engine was unavailable. |
+| End-to-end verification and release packaging | 3 | NFR-01–NFR-05; AC-01–AC-12 | Playwright journeys, Docker packaging, migrations, deployment scripts and smoke checks | PASS: production build, 130 Vitest tests, 7 Playwright tests, Compose validation, and Docker image build. Container runtime smoke was not run. |
 | Approved Lab 7 change: edit/withdraw pending request | Maintenance | FR-05, BR-06, BR-07, AC-13; AD-10 | Owner may edit/withdraw pending request; reviewer sees edits; withdrawn request is terminal | PASS: TEST-INT-07 and TEST-E2E-06 passed, including withdrawal terminal protection. |
 
 ## A2. Selected demonstrations on the final deployed product
@@ -138,7 +138,7 @@ Complete one row for every FR, BR, important NFR, AC, and feature. Actual test n
 | NFR-02 Usability | FEAT-05, FEAT-06, FEAT-12, FEAT-14; Sprints 2/3 | Clear interface, statuses and understandable errors | TEST-COMP-01/02/05, TEST-E2E-04/05 | `tests/client/components.test.tsx` and E2E filtering/desktop/tablet checks passed | PASS, current v1.0.1 source |
 | NFR-03 Performance | FEAT-13; Sprint 3 | Normal operations respond within 3 seconds under expected usage | TEST-INT-12 | `tests/server/integration.test.ts`; index-plan and representative API benchmark assertions passed | PASS, current v1.0.1 source |
 | NFR-04 Reliability | FEAT-07, FEAT-09, FEAT-13; Sprints 1/3 | Preserve requests/history in database; prevent invalid status changes | TEST-INT-01/06/07/08, TEST-E2E-01 | Database integration and persisted workflow E2E cases passed | PASS, current v1.0.1 source |
-| NFR-05 Maintainability | FEAT-13/14; Sprint 3 | Modular architecture; allow future features without major restructuring | Vitest/Playwright, production build | Production build plus all Vitest and Playwright tests passed; Docker packaging was not run locally | PASS for build and automated checks; Docker packaging not run |
+| NFR-05 Maintainability | FEAT-13/14; Sprint 3 | Modular architecture; allow future features without major restructuring | Vitest/Playwright, production build, Docker image and Compose config | Production build, 130 Vitest tests, 7 Playwright tests, Compose validation, and Docker image build all passed | PASS, current v1.0.1 source; image `purchase-approval:local` (`sha256:bfb8fa7964fd3957612bdd09478ff1d0ae4abfd21c46daa6b79b42cec1a5886b`) |
 | FR/BR/AC/FEAT rows | See row-level IDs in `document/traceability.md` | See SRS and feature inventory | See `document/sts.md` | Current local run: 130/130 Vitest and 7/7 Playwright passed; production build passed | PASS for automated checks against v1.0.1 source |
 
 The detailed RTM in `document/traceability.md` is the mapping source. All automated requirement checks passed in the current local run. PDF page references await PDF assembly; Docker image packaging is not tested in this session.
@@ -170,8 +170,8 @@ Recorded automated results (reconcile these with the CI run on the assessed comm
 | `npm test` (unit/integration/component) | PASS: 130/130 | All 8 test files passed: 130 passed, 0 failed, 0 skipped. Includes server unit/integration, health, and client component suites. |
 | `npm run test:e2e` | PASS: 7/7 | Seven Playwright tests passed in 31.6 s, including workflow/history, rejection, authorization, filtering/reporting, desktop/tablet layouts, and pending edit/withdraw. Videos are under `test-results/`; report under `playwright-report/`. |
 | Focused 1.0.1 date-boundary tests | 26 passed (reported in release record) | `document/release-1.0.1.md`; full current local suite also passes; release tag points to `050a8a5483a53a1295f2325ffad862f93b3b3053`. |
-| Docker production build / Compose config | Not run locally | Docker engine unavailable during this session; prior project record reports build/config success. |
-| Production image local smoke | Not run locally | Docker engine unavailable during this session; prior project record reports `/api/health`, `/api/ready`, `/` success. |
+| Docker production build / Compose config | PASS | `docker compose -f docker-compose.yml config --quiet` passed; `docker build -t purchase-approval:local .` completed; image digest `sha256:bfb8fa7964fd3957612bdd09478ff1d0ae4abfd21c46daa6b79b42cec1a5886b`. |
+| Production image local smoke | Not run | The image was built successfully; this packaging check did not start the container. Earlier project record reports `/api/health`, `/api/ready`, `/` smoke success. |
 | Final CI result | Not recorded in project files | No run URL or pass/fail/skip counts attached for assessed commit |
 
 Test excerpts and their results: (1) `TEST-INT-02`, `tests/server/integration.test.ts` rejects unauthenticated requests to protected endpoints and asserts HTTP 401; (2) `TEST-E2E-03`, `tests/e2e/purchase-approval.spec.ts` submits an approval as an unassigned reviewer and asserts HTTP 403 with `ACCESS_DENIED`, then confirms self-approval is refused and status remains pending. Both passed in the current full runs. Earlier TDD red/green evidence is recorded in `document/lab-7/final-report.md` (TEST-RED-01 at `cb84325`; TEST-GRN-01 at `7ddc741`, PR #70).
@@ -189,16 +189,16 @@ For each relevant Lab 6 UAT case, record independent tester, date, expected/actu
 
 **Deployment:** GCP upload/deployment is confirmed. The recorded final service is [macau678-purchase-approval](https://macau678-purchase-approval-1084101367777.asia-southeast1.run.app/), version `1.0.1`, revision `macau678-migrate-9ccn4`. Attach evidence tying this service revision to the submitted commit.
 
-Record post-deployment checks against the final service. Mark each only from observed results:
+The user reports that all checks below passed against the deployed service on 11 December 2026. The test revision and evidence file paths were not supplied; the release record lists revision `macau678-migrate-9ccn4`. Attach redacted screenshots or response logs and confirm the revision before final PDF export.
 
 | Check | Expected result | Actual result, date, evidence, version |
 |---|---|---|
-| `/api/health` | Healthy response | NOT VERIFIED â€” final service observation, date and evidence not recorded |
-| `/api/ready` | Ready response and database reachable | NOT VERIFIED â€” final service observation, date and evidence not recorded |
-| Authentication | Valid synthetic account can log in | NOT VERIFIED â€” final service result not recorded; no password included |
-| Durable data | Create then retrieve request/history; verify after expected restart/redeployment operation | NOT VERIFIED â€” no final-service persistence/restart retrieval method or result recorded |
-| Same-day viewer-local filter | Boundary request is included as specified | NOT VERIFIED â€” local v1.0.1 focused tests are reported; deployed boundary check not recorded |
-| Backend authorization | Unauthenticated/wrong-role/cross-user request is denied | NOT VERIFIED â€” final-service request/response evidence not recorded |
+| `/api/health` | Healthy response | PASS — user-reported, 11 Dec 2026; response artifact not attached |
+| `/api/ready` | Ready response and database reachable | PASS — user-reported, 11 Dec 2026; response artifact not attached |
+| Authentication | Valid synthetic account can log in | PASS — user-reported, 11 Dec 2026; account is synthetic and password omitted |
+| Durable data | Create request, navigate away/sign out, retrieve request/history again | PASS — user-reported, 11 Dec 2026; restart/redeployment persistence was not part of the reported procedure |
+| Same-day viewer-local filter | Boundary request is included as specified | PASS — user-reported, 11 Dec 2026; deployed boundary-case artifact not attached |
+| Backend authorization | Unauthenticated/wrong-role/cross-user request is denied | PASS — user-reported, 11 Dec 2026; redacted status/response artifact not attached |
 
 ## D3. Defect, limitation and technical-debt register
 
@@ -217,11 +217,11 @@ Record post-deployment checks against the final service. Mark each only from obs
 | Every requirement and feature has a final status | Part C RTM | PASS — all mapped automated checks passed: 130 Vitest and 7 Playwright |
 | Final tests, review and main integration are complete | D1 and B1/B2 | Automated tests PASS; final CI link and complete second reviewed-chain evidence are not recorded |
 | Independent acceptance and affected re-tests recorded | D1 | Prior UAT findings are resolved in project records; final v1.0.1 human acceptance is not recorded |
-| Assessed release deployed and post-deployment checked | D2 | Deployment is recorded; final-service behavior checks are not recorded |
+| Assessed release deployed and post-deployment checked | D2 | PASS — user reports deployed checks passed; attach result artifacts and confirm tested revision |
 | Documents, configuration and reproducible handoff are complete | C3 and D5 | Source docs and README are present; PDF pagination and final video index remain to be assembled |
 | Defects, limitations and blockers disclosed | D3 | PASS for known limitations; current dependency audit and F-03 evidence conflict unresolved |
 
-**Final readiness: NOT READY for submission** — local build, automated verification and mapped requirement checks pass. CI run evidence, final deployed-service checks, final v1.0.1 human acceptance, video duration/access confirmation and assembled PDF pagination remain to be recorded (D1–D4, C2–C3).
+**Final readiness: NOT READY for submission** — local build, automated tests and user-reported deployed checks pass. Attach the deployed-check artifacts and confirm the tested revision; CI run evidence, independent acceptance details, video duration/access confirmation and assembled PDF pagination remain to be recorded (D1–D4, C2–C3).
 
 ## D5. Reproduction and handoff
 
