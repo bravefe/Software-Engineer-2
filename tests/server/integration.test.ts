@@ -2408,6 +2408,8 @@ describe("Integration and API tests: Authentication & Authorization", () => {
       // Verify PostgreSQL uses the composite indexes for Requester & Reviewer filtered queries
       const plans = await prisma.$transaction(async (tx) => {
         await tx.$executeRawUnsafe("SET LOCAL enable_seqscan = off");
+        // Keep the planner from preferring a bitmap scan on the small seeded dataset.
+        await tx.$executeRawUnsafe("SET LOCAL enable_bitmapscan = off");
         const requesterPlan = await tx.$queryRaw<Array<{ "QUERY PLAN": unknown }>>`
           EXPLAIN (FORMAT JSON)
           SELECT "id", "title", "status", "createdAt"
